@@ -4,68 +4,40 @@ import { Observable } from 'rxjs';
 import { environment } from '../environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class RoutesService {
+  private apiUrl = environment.apiUrl;
 
-  private apiUrl =
-    environment.apiUrl;
-
-
-  constructor(
-    private http: HttpClient
-  ) { }
-
+  constructor(private http: HttpClient) {}
 
   // ==========================================
   // Get All Routes
   // ==========================================
 
   getAllRoutes(): Observable<any> {
-
-    return this.http.get(
-
-      `${this.apiUrl}/getall-routes`
-
-    );
-
+    return this.http.get(`${this.apiUrl}/getall-routes`);
   }
 
   // ==========================================
   // Create Route
   // ==========================================
 
-  createRoute(
-    routeData: any
-  ): Observable<any> {
-
+  createRoute(routeData: any): Observable<any> {
     return this.http.post(
-
       `${this.apiUrl}/create-routes`,
 
-      routeData
-
+      routeData,
     );
-
   }
-
 
   // ==========================================
   // Get Route By ID
   // ==========================================
 
-  getRouteById(
-    id: string
-  ): Observable<any> {
-
-    return this.http.get(
-
-      `${this.apiUrl}/getbyid-routes/${id}`
-
-    );
-
+  getRouteById(id: string): Observable<any> {
+    return this.http.get(`${this.apiUrl}/getbyid-routes/${id}`);
   }
-
 
   // ==========================================
   // Update Route
@@ -76,8 +48,10 @@ export class RoutesService {
   }
 
   getShopsByRoute(routeId: string) {
-    return this.http.get(
-      `${this.apiUrl}/get-shops-by-route/${routeId}`
-    );
+    return this.http.get(`${this.apiUrl}/get-shops-by-route/${routeId}`);
+  }
+
+  getRoutesByArea(areaId: string) {
+    return this.http.get<any>(`${this.apiUrl}/get-routes-by-area/${areaId}`);
   }
 }

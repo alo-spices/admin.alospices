@@ -4,43 +4,26 @@ import { Observable } from 'rxjs';
 import { environment } from '../environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class PartiesService {
+  private apiUrl = environment.apiUrl;
 
-
-  private apiUrl =
-    environment.apiUrl;
-
-
-  constructor(
-    private http: HttpClient
-  ) { }
-
+  constructor(private http: HttpClient) {}
 
   // ==========================================
   // Get All Parties
   // ==========================================
 
   getAllParties(): Observable<any> {
-
-    return this.http.get(
-      `${this.apiUrl}/getall-parties`
-    );
-
+    return this.http.get(`${this.apiUrl}/getall-parties`);
   }
 
   getShopsByRoute(routeId: string) {
-
-    return this.http.get(
-      `${this.apiUrl}/get-shops-by-route/${routeId}`
-    );
-
+    return this.http.get(`${this.apiUrl}/get-shops-by-route/${routeId}`);
   }
 
   getPartyById(partyId: string) {
-    return this.http.get<any>(
-      `${this.apiUrl}/getbyid-parties/${partyId}`
-    );
+    return this.http.get<any>(`${this.apiUrl}/getbyid-parties/${partyId}`);
   }
 }

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Route, Router } from '@angular/router';
+import { AreasService } from 'src/app/Services/areas.service';
 import { BeatPlanService } from 'src/app/Services/beat-plan.service';
 import { CommomPopupService } from 'src/app/Services/commom-popup.service';
 import { PartiesService } from 'src/app/Services/parties.service';
@@ -10,18 +11,17 @@ import { UserService } from 'src/app/Services/user.service';
 @Component({
   selector: 'app-create-beatplans',
   templateUrl: './create-beatplans.component.html',
-  styleUrls: ['./create-beatplans.component.css']
+  styleUrls: ['./create-beatplans.component.css'],
 })
 export class CreateBeatplansComponent implements OnInit {
-// ============================
+  // ============================
   // FORM
   // ============================
 
   beatPlanForm!: FormGroup;
   shops: any[] = [];
-   salesmen: any[] = [];
-     salesmanLoading = false;
-
+  salesmen: any[] = [];
+  salesmanLoading = false;
 
   // ============================
   // AREA LIST
@@ -29,20 +29,17 @@ export class CreateBeatplansComponent implements OnInit {
 
   areas: any[] = [];
 
-
   // ============================
   // ROUTE LIST
   // ============================
 
   routes: any[] = [];
 
-
   // ============================
   // SALESMAN LIST
   // ============================
 
   // salesmen: any[] = [];
-
 
   // ============================
   // LOADING
@@ -56,7 +53,6 @@ export class CreateBeatplansComponent implements OnInit {
 
   // salesmanLoading = false;
 
-
   // ============================
   // MESSAGES
   // ============================
@@ -65,7 +61,7 @@ export class CreateBeatplansComponent implements OnInit {
 
   errorMessage = '';
 
-selectedShopIds: string[] = [];
+  selectedShopIds: string[] = [];
   // ============================
   // DAYS
   // ============================
@@ -77,81 +73,53 @@ selectedShopIds: string[] = [];
     'Thursday',
     'Friday',
     'Saturday',
-    'Sunday'
+    'Sunday',
   ];
-
 
   constructor(
     private fb: FormBuilder,
-        private shopesservices: PartiesService,
+    private shopesservices: PartiesService,
 
     private beatPlanService: BeatPlanService,
-      private alertService: CommomPopupService,
-        private router:
-            Router,
-            private userservices:UserService
-
+    private alertService: CommomPopupService,
+    private router: Router,
+    private userservices: UserService,
+    private areaService: AreasService,
+    private routesService: RoutesService,
   ) {}
-
 
   // ============================
   // INIT
   // ============================
 
   ngOnInit(): void {
-
     this.initializeForm();
 
     this.getAreas();
 
     this.getSalesmen();
-     
-
   }
-
 
   // ============================
   // INITIALIZE FORM
   // ============================
 
   initializeForm(): void {
-
     this.beatPlanForm = this.fb.group({
+      beatName: ['', Validators.required],
 
-      beatName: [
-        '',
-        Validators.required
-      ],
+      description: [''],
 
-      description: [
-        ''
-      ],
+      area: ['', Validators.required],
 
-      area: [
-        '',
-        Validators.required
-      ],
+      route: ['', Validators.required],
 
-      route: [
-        '',
-        Validators.required
-      ],
+      salesman: ['', Validators.required],
 
-      salesman: [
-        '',
-        Validators.required
-      ],
-
-      day: [
-        '',
-        Validators.required
-      ]
-      , shops: [[], Validators.required]
-
+      day: ['', Validators.required],
+      shops: [[], Validators.required],
     });
-
   }
-
 
   // ============================
   // FORM CONTROLS
@@ -161,334 +129,223 @@ selectedShopIds: string[] = [];
     return this.beatPlanForm.controls;
   }
 
-// =====================================================
-// GET SHOPS BY ROUTE
-// =====================================================
+  // =====================================================
+  // GET SHOPS BY ROUTE
+  // =====================================================
 
-getShopsByRoute(routeId: string): void {
+  getShopsByRoute(routeId: string): void {
+    this.shops = [];
 
-  this.shops = [];
+    this.selectedShopIds = [];
 
-  this.selectedShopIds = [];
+    this.beatPlanForm.patchValue({
+      shops: [],
+    });
 
-  this.beatPlanForm.patchValue({
-    shops: []
-  });
+    if (!routeId) {
+      return;
+    }
 
-  if (!routeId) {
-    return;
-  }
-
-  this.shopesservices
-    .getPartiesByRoute(routeId)
-    .subscribe({
-
+    this.shopesservices.getShopsByRoute(routeId).subscribe({
       next: (response: any) => {
-
-        console.log(
-          'Shops By Route Response:',
-          response
-        );
+        console.log('Shops By Route Response:', response);
 
         if (response.success) {
-
           this.shops = response.data || [];
-
         } else {
-
           this.shops = [];
 
-          this.errorMessage =
-            response.message ||
-            'Failed to load shops';
-
+          this.errorMessage = response.message || 'Failed to load shops';
         }
-
       },
 
       error: (error) => {
-
-        console.error(
-          'Get Shops By Route Error:',
-          error
-        );
+        console.error('Get Shops By Route Error:', error);
 
         this.shops = [];
 
-        this.errorMessage =
-          error.error?.message ||
-          'Failed to load shops';
-
-      }
-
+        this.errorMessage = error.error?.message || 'Failed to load shops';
+      },
     });
-
-}
+  }
   // =====================================================
   // GET ALL AREAS
   // =====================================================
 
   getAreas(): void {
-
     this.areaLoading = true;
 
     this.errorMessage = '';
 
-    this.beatPlanService.getAreas().subscribe({
-
+    this.areaService.getAllAreas().subscribe({
       next: (response: any) => {
-
         console.log('Areas Response:', response);
 
         this.areaLoading = false;
 
         if (response.success) {
-
           this.areas = response.data || [];
-
         } else {
-
           this.areas = [];
 
-          this.errorMessage =
-            response.message || 'Failed to load areas';
-
+          this.errorMessage = response.message || 'Failed to load areas';
         }
-
       },
 
       error: (error) => {
-
         console.error('Get Areas Error:', error);
 
         this.areaLoading = false;
 
         this.areas = [];
 
-        this.errorMessage =
-          error.error?.message ||
-          'Failed to load areas';
-
-      }
-
+        this.errorMessage = error.error?.message || 'Failed to load areas';
+      },
     });
-
   }
-
 
   // =====================================================
   // AREA CHANGE
   // =====================================================
 
   // =====================================================
-// AREA CHANGE
-// =====================================================
+  // AREA CHANGE
+  // =====================================================
 
-onAreaChange(event: any): void {
+  onAreaChange(event: any): void {
+    const areaId = event.target.value;
 
-  const areaId = event.target.value;
+    // Clear old route
 
+    this.beatPlanForm.patchValue({
+      route: '',
+    });
 
-  // Clear old route
+    // Clear routes
 
-  this.beatPlanForm.patchValue({
-    route: ''
-  });
+    this.routes = [];
 
+    // Clear shops
 
-  // Clear routes
+    this.shops = [];
 
-  this.routes = [];
+    this.selectedShopIds = [];
 
+    this.beatPlanForm.patchValue({
+      shops: [],
+    });
 
-  // Clear shops
+    // If no area selected
 
-  this.shops = [];
+    if (!areaId) {
+      return;
+    }
 
-  this.selectedShopIds = [];
+    // Get routes for selected area
 
-  this.beatPlanForm.patchValue({
-    shops: []
-  });
-
-
-  // If no area selected
-
-  if (!areaId) {
-
-    return;
-
+    this.getRoutesByArea(areaId);
   }
-
-
-  // Get routes for selected area
-
-  this.getRoutesByArea(areaId);
-
-}
 
   // schope onchaing
- onShopChange(event: any, shopId: string): void {
+  onShopChange(event: any, shopId: string): void {
+    if (event.target.checked) {
+      this.selectedShopIds.push(shopId);
+    } else {
+      this.selectedShopIds = this.selectedShopIds.filter((id) => id !== shopId);
+    }
 
-  if (event.target.checked) {
-
-    this.selectedShopIds.push(shopId);
-
-  } else {
-
-    this.selectedShopIds =
-      this.selectedShopIds.filter(
-        id => id !== shopId
-      );
-
+    this.beatPlanForm.patchValue({
+      shops: this.selectedShopIds,
+    });
   }
-
-  this.beatPlanForm.patchValue({
-    shops: this.selectedShopIds
-  });
-
-}
-
 
   // =====================================================
   // GET ROUTES BY AREA
   // =====================================================
 
   getRoutesByArea(areaId: string): void {
-
     this.routeLoading = true;
 
     this.errorMessage = '';
 
+    this.routesService.getRoutesByArea(areaId).subscribe({
+      next: (response: any) => {
+        console.log('Routes By Area Response:', response);
 
-    this.beatPlanService
-      .getRoutesByArea(areaId)
-      .subscribe({
+        this.routeLoading = false;
 
-        next: (response: any) => {
+        if (response.success) {
+          // Active routes only
 
-          console.log(
-            'Routes By Area Response:',
-            response
+          this.routes = (response.data || []).filter(
+            (route: any) => route.status === 'Active',
           );
-
-
-          this.routeLoading = false;
-
-
-          if (response.success) {
-
-            // Active routes only
-
-            this.routes = (response.data || [])
-              .filter(
-                (route: any) =>
-                  route.status === 'Active'
-              );
-
-          } else {
-
-            this.routes = [];
-
-            this.errorMessage =
-              response.message ||
-              'Failed to load routes';
-
-          }
-
-        },
-
-
-        error: (error) => {
-
-          console.error(
-            'Get Routes By Area Error:',
-            error
-          );
-
-
-          this.routeLoading = false;
-
+        } else {
           this.routes = [];
 
-
-          this.errorMessage =
-            error.error?.message ||
-            'Failed to load routes';
-
+          this.errorMessage = response.message || 'Failed to load routes';
         }
+      },
 
-      });
+      error: (error) => {
+        console.error('Get Routes By Area Error:', error);
 
+        this.routeLoading = false;
+
+        this.routes = [];
+
+        this.errorMessage = error.error?.message || 'Failed to load routes';
+      },
+    });
   }
-
 
   // =====================================================
   // GET SALESMEN
   // =====================================================
 
-  
-
-
   // =====================================================
   // CREATE BEAT PLAN
   // =====================================================
-createBeatPlan(): void { 
+  createBeatPlan(): void {
+    if (this.beatPlanForm.invalid) {
+      this.beatPlanForm.markAllAsTouched();
 
-  if (this.beatPlanForm.invalid) { 
+      this.alertService.validation('Please fill all required fields');
 
-    this.beatPlanForm.markAllAsTouched(); 
+      return;
+    }
 
-    this.alertService.validation( 
-      'Please fill all required fields' 
-    ); 
+    this.beatPlanService.createBeatPlan(this.beatPlanForm.value).subscribe({
+      next: (response) => {
+        if (response.success) {
+          this.alertService
+            .success(response.message || 'Beat Plan created successfully')
+            .then(() => {
+              // Success ayyaka Beat Plan List page ki
 
-    return; 
-  } 
+              this.router.navigate(['/beatplan-list']);
+            });
 
-  this.beatPlanService 
-    .createBeatPlan(this.beatPlanForm.value) 
-    .subscribe({ 
+          this.beatPlanForm.reset();
 
-      next: (response) => { 
+          // Clear routes after reset
+          this.routes = [];
+        }
+      },
 
-        if (response.success) { 
-
-          this.alertService.success( 
-            response.message || 'Beat Plan created successfully' 
-          ).then(() => {
-            // Success ayyaka Beat Plan List page ki
-
-            this.router.navigate(['/beatplan-list']);
-
-          });
-
-          this.beatPlanForm.reset(); 
-
-          // Clear routes after reset 
-          this.routes = []; 
-        } 
-
-      }, 
-
-      error: (error) => { 
-
-        this.alertService.error( 
-          error?.error?.message || 
-          'Failed to create Beat Plan' 
-        ); 
-
-      } 
-
-    }); 
-}
+      error: (error) => {
+        this.alertService.error(
+          error?.error?.message || 'Failed to create Beat Plan',
+        );
+      },
+    });
+  }
 
   // =====================================================
   // RESET FORM
   // =====================================================
 
   resetForm(): void {
-
     this.beatPlanForm.reset();
 
     this.routes = [];
@@ -496,92 +353,70 @@ createBeatPlan(): void {
     this.successMessage = '';
 
     this.errorMessage = '';
-
   }
 
   // =====================================================
-// ROUTE CHANGE
-// =====================================================
+  // ROUTE CHANGE
+  // =====================================================
 
-onRouteChange(event: any): void {
+  onRouteChange(event: any): void {
+    const routeId = event.target.value;
 
-  const routeId = event.target.value;
+    // Clear previously selected shops
 
+    this.shops = [];
 
-  // Clear previously selected shops
+    this.selectedShopIds = [];
 
-  this.shops = [];
+    this.beatPlanForm.patchValue({
+      shops: [],
+    });
 
-  this.selectedShopIds = [];
+    // If no route selected
 
-  this.beatPlanForm.patchValue({
-    shops: []
-  });
+    if (!routeId) {
+      return;
+    }
 
+    // Get shops for selected route
 
-  // If no route selected
-
-  if (!routeId) {
-
-    return;
-
+    this.getShopsByRoute(routeId);
   }
-
-
-  // Get shops for selected route
-
-  this.getShopsByRoute(routeId);
-
-}
   // =========================
   // SALESMEN
   // =========================
 
-getSalesmen(): void {
+  getSalesmen(): void {
+    this.salesmanLoading = true;
 
-  this.salesmanLoading = true;
+    this.userservices.getAllUsers().subscribe({
+      next: (response: any) => {
+        this.salesmanLoading = false;
 
-  this.userservices.getAllUsers().subscribe({
+        console.log('Get All Users Response:', response);
 
-    next: (response: any) => {
+        const users: any[] = Array.isArray(response)
+          ? response
+          : response?.data || [];
 
-      this.salesmanLoading = false;
+        // Only Salesman role users
+        this.salesmen = users.filter(
+          (user: any) => user?.role?.toString().toLowerCase() === 'salesman',
+        );
 
-      console.log('Get All Users Response:', response);
+        console.log('Salesman Dropdown Data:', this.salesmen);
+      },
 
-      const users: any[] = Array.isArray(response)
-        ? response
-        : response?.data || [];
+      error: (error: any) => {
+        this.salesmanLoading = false;
+        this.salesmen = [];
 
-      // Only Salesman role users
-      this.salesmen = users.filter(
-        (user: any) =>
-          user?.role?.toString().toLowerCase() === 'salesman'
-      );
+        console.error('Get Users Error:', error);
 
-      console.log(
-        'Salesman Dropdown Data:',
-        this.salesmen
-      );
-    },
-
-    error: (error: any) => {
-
-      this.salesmanLoading = false;
-      this.salesmen = [];
-
-      console.error(
-        'Get Users Error:',
-        error
-      );
-
-      this.alertService.error(
-        error?.error?.message ||
-        'Failed to load users'
-      );
-    }
-
-  });
-}
-
+        this.alertService.error(
+          error?.error?.message || 'Failed to load users',
+        );
+      },
+    });
+  }
 }

@@ -1,138 +1,82 @@
 <div class="category-container">
+  <div class="container">
+    <div class="row">
+      <!-- ========================================== -->
+      <!-- Title -->
+      <!-- ========================================== -->
 
-    <div class="container">
+      <div class="col-md-12">
+        <div class="title-section">
+          <h2>
+            <i class="fa fa-store me-2"></i>
+            Parties
+          </h2>
 
-        <div class="row">
+          <p>Manage retailers and wholesalers</p>
+        </div>
+      </div>
 
+      <!-- ========================================== -->
+      <!-- Search -->
+      <!-- ========================================== -->
 
-            <!-- ========================================== -->
-            <!-- Title -->
-            <!-- ========================================== -->
+      <div class="col-md-12">
+        <div class="search-row">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label> Search Party </mat-label>
 
-            <div class="col-md-12">
+            <input
+              matInput
+              placeholder="Search by Party Name / Shop Name / Code / Mobile / Area / Route / Salesman / Type"
+              (keyup)="applyFilter($event)"
+            />
+          </mat-form-field>
+        </div>
+      </div>
 
-                <div class="title-section">
+      <!-- ========================================== -->
+      <!-- Table Card -->
+      <!-- ========================================== -->
 
-                    <h2>
-                        <i class="fa fa-store me-2"></i>
-                        Parties
-                    </h2>
+      <div class="col-md-12">
+        <div class="category-card table-card">
+          <div class="table-responsive">
+            <table mat-table [dataSource]="dataSource" matSort>
+              <!-- ========================= -->
+              <!-- S.NO -->
+              <!-- ========================= -->
 
-                    <p>
-                        Manage retailers and wholesalers
-                    </p>
+              <ng-container matColumnDef="sno">
+                <th mat-header-cell *matHeaderCellDef>S.No</th>
 
-                </div>
+                <td mat-cell *matCellDef="let element; let i = index">
+                  {{ i + 1 }}
+                </td>
+              </ng-container>
 
-            </div>
+              <!-- ========================= -->
+              <!-- PARTY -->
+              <!-- ========================= -->
 
+              <ng-container matColumnDef="party">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>Party</th>
 
-            <!-- ========================================== -->
-            <!-- Search -->
-            <!-- ========================================== -->
+                <td mat-cell *matCellDef="let element">
+                  <div class="primary-text">
+                    {{ element.partyName || "-" }}
+                  </div>
 
-            <div class="col-md-12">
+                  <div class="secondary-text">
+                    {{ element.partyCode || "-" }}
+                  </div>
+                </td>
+              </ng-container>
 
-                <div class="search-row">
+              <!-- ========================= -->
+              <!-- SHOP -->
+              <!-- ========================= -->
 
-                    <mat-form-field appearance="outline" class="w-100">
-
-                        <mat-label>
-                            Search Party
-                        </mat-label>
-
-                        <input matInput
-                            placeholder="Search by Party Name / Shop Name / Code / Mobile / Area / Route / Salesman / Type"
-                            (keyup)="applyFilter($event)">
-
-                    </mat-form-field>
-
-                </div>
-
-            </div>
-
-
-            <!-- ========================================== -->
-            <!-- Table Card -->
-            <!-- ========================================== -->
-
-            <div class="col-md-12">
-
-                <div class="category-card table-card">
-
-                    <div class="table-responsive">
-
-                        <table mat-table [dataSource]="dataSource" matSort>
-
-
-                            <!-- ========================= -->
-                            <!-- S.NO -->
-                            <!-- ========================= -->
-
-                            <ng-container matColumnDef="sno">
-
-                                <th mat-header-cell *matHeaderCellDef>
-
-                                    S.No
-
-                                </th>
-
-                                <td mat-cell *matCellDef="
-                                        let element;
-                                        let i = index
-                                    ">
-
-                                    {{ i + 1 }}
-
-                                </td>
-
-                            </ng-container>
-
-
-                            <!-- ========================= -->
-                            <!-- PARTY -->
-                            <!-- ========================= -->
-
-                            <ng-container matColumnDef="party">
-
-                                <th mat-header-cell *matHeaderCellDef mat-sort-header>
-
-                                    Party
-
-                                </th>
-
-                                <td mat-cell *matCellDef="
-                                        let element
-                                    ">
-
-                                    <div class="primary-text">
-
-                                        {{
-                                        element.partyName
-                                        || '-'
-                                        }}
-
-                                    </div>
-
-                                    <div class="secondary-text">
-
-                                        {{
-                                        element.partyCode
-                                        || '-'
-                                        }}
-
-                                    </div>
-
-                                </td>
-
-                            </ng-container>
-
-
-                            <!-- ========================= -->
-                            <!-- SHOP -->
-                            <!-- ========================= -->
-
-                            <!-- <ng-container matColumnDef="shopName">
+              <!-- <ng-container matColumnDef="shopName">
 
                                 <th mat-header-cell *matHeaderCellDef mat-sort-header>
 
@@ -168,91 +112,55 @@
 
                             </ng-container> -->
 
+              <!-- ========================= -->
+              <!-- TYPE -->
+              <!-- ========================= -->
 
-                            <!-- ========================= -->
-                            <!-- TYPE -->
-                            <!-- ========================= -->
+              <ng-container matColumnDef="partyType">
+                <th mat-header-cell *matHeaderCellDef>Type</th>
 
-                            <ng-container matColumnDef="partyType">
+                <td mat-cell *matCellDef="let element">
+                  <span
+                    class="type-badge"
+                    [ngClass]="{
+                      'retailer-badge': element.partyType === 'Retailer',
 
-                                <th mat-header-cell *matHeaderCellDef>
+                      'wholesaler-badge': element.partyType === 'Wholesaler',
+                    }"
+                  >
+                    {{ element.partyType || "-" }}
+                  </span>
+                </td>
+              </ng-container>
 
-                                    Type
+              <!-- ========================= -->
+              <!-- MOBILE -->
+              <!-- ========================= -->
 
-                                </th>
+              <ng-container matColumnDef="mobile">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Mobile
+                </th>
 
-                                <td mat-cell *matCellDef="
-                                        let element
-                                    ">
+                <td mat-cell *matCellDef="let element">
+                  <div class="mobile-info">
+                    <i class="fa fa-phone"></i>
 
-                                    <span class="type-badge" [ngClass]="{
-                                            'retailer-badge':
-                                                element.partyType === 'Retailer',
+                    {{ element.mobile || "-" }}
+                  </div>
 
-                                            'wholesaler-badge':
-                                                element.partyType === 'Wholesaler'
-                                        }">
+                  <div class="secondary-text" *ngIf="element.whatsappNumber">
+                    WhatsApp:
+                    {{ element.whatsappNumber }}
+                  </div>
+                </td>
+              </ng-container>
 
-                                        {{
-                                        element.partyType
-                                        || '-'
-                                        }}
+              <!-- ========================= -->
+              <!-- AREA -->
+              <!-- ========================= -->
 
-                                    </span>
-
-                                </td>
-
-                            </ng-container>
-
-
-                            <!-- ========================= -->
-                            <!-- MOBILE -->
-                            <!-- ========================= -->
-
-                            <ng-container matColumnDef="mobile">
-
-                                <th mat-header-cell *matHeaderCellDef mat-sort-header>
-
-                                    Mobile
-
-                                </th>
-
-                                <td mat-cell *matCellDef="
-                                        let element
-                                    ">
-
-                                    <div class="mobile-info">
-
-                                        <i class="fa fa-phone"></i>
-
-                                        {{
-                                        element.mobile
-                                        || '-'
-                                        }}
-
-                                    </div>
-
-                                    <div class="secondary-text" *ngIf="
-                                            element.whatsappNumber
-                                        ">
-
-                                        WhatsApp:
-                                        {{
-                                        element.whatsappNumber
-                                        }}
-
-                                    </div>
-
-                                </td>
-
-                            </ng-container>
-
-
-                            <!-- ========================= -->
-                            <!-- AREA -->
-                            <!-- ========================= -->
-
-                            <!-- <ng-container matColumnDef="area">
+              <!-- <ng-container matColumnDef="area">
 
                                 <th mat-header-cell *matHeaderCellDef>
 
@@ -292,12 +200,11 @@
 
                             </ng-container> -->
 
+              <!-- ========================= -->
+              <!-- ROUTE -->
+              <!-- ========================= -->
 
-                            <!-- ========================= -->
-                            <!-- ROUTE -->
-                            <!-- ========================= -->
-
-                            <!-- <ng-container matColumnDef="route">
+              <!-- <ng-container matColumnDef="route">
 
                                 <th mat-header-cell *matHeaderCellDef>
 
@@ -337,12 +244,11 @@
 
                             </ng-container> -->
 
+              <!-- ========================= -->
+              <!-- SALESMAN -->
+              <!-- ========================= -->
 
-                            <!-- ========================= -->
-                            <!-- SALESMAN -->
-                            <!-- ========================= -->
-
-                            <ng-container matColumnDef="assignedSalesman">
+              <!-- <ng-container matColumnDef="assignedSalesman">
 
                                 <th mat-header-cell *matHeaderCellDef>
 
@@ -368,9 +274,9 @@
 
                                         </div>
 
-                                    </ng-container>
+                                    </ng-container> -->
 
-                                    <ng-template #noSalesman>
+              <!-- <ng-template #noSalesman>
 
                                         <span class="text-muted">
                                             Not Assigned
@@ -380,238 +286,144 @@
 
                                 </td>
 
-                            </ng-container>
+                            </ng-container> -->
 
+              <!-- ========================= -->
+              <!-- CITY -->
+              <!-- ========================= -->
 
-                            <!-- ========================= -->
-                            <!-- CITY -->
-                            <!-- ========================= -->
+              <ng-container matColumnDef="city">
+                <th mat-header-cell *matHeaderCellDef>Location</th>
 
-                            <ng-container matColumnDef="city">
+                <td mat-cell *matCellDef="let element">
+                  <div class="primary-text">
+                    {{ element.city || "-" }}
+                  </div>
 
-                                <th mat-header-cell *matHeaderCellDef>
+                  <div class="secondary-text" *ngIf="element.state">
+                    {{ element.state }}
+                  </div>
+                </td>
+              </ng-container>
 
-                                    Location
+              <!-- ========================= -->
+              <!-- STATUS -->
+              <!-- ========================= -->
 
-                                </th>
+              <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>Status</th>
 
-                                <td mat-cell *matCellDef="
-                                        let element
-                                    ">
+                <td mat-cell *matCellDef="let element">
+                  <span
+                    class="status-badge"
+                    [ngClass]="{
+                      'status-active': element.status === 'Active',
 
-                                    <div class="primary-text">
+                      'status-inactive': element.status !== 'Active',
+                    }"
+                  >
+                    {{ element.status || "-" }}
+                  </span>
+                </td>
+              </ng-container>
 
-                                        {{
-                                        element.city
-                                        || '-'
-                                        }}
+              <!-- ========================= -->
+              <!-- CREATED DATE -->
+              <!-- ========================= -->
 
-                                    </div>
+              <ng-container matColumnDef="createdAt">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Created Date
+                </th>
 
-                                    <div class="secondary-text" *ngIf="
-                                            element.state
-                                        ">
+                <td mat-cell *matCellDef="let element">
+                  {{
+                    element.createdAt
+                      ? (element.createdAt | date: "dd-MM-yyyy")
+                      : "-"
+                  }}
+                </td>
+              </ng-container>
 
-                                        {{
-                                        element.state
-                                        }}
+              <!-- ========================= -->
+              <!-- ACTIONS -->
+              <!-- ========================= -->
 
-                                    </div>
+              <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef class="action-header">
+                  Actions
+                </th>
 
-                                </td>
+                <td mat-cell *matCellDef="let element" class="action-cell">
+                  <button
+                    type="button"
+                    class="action-btn view-btn"
+                    title="View"
+                    (click)="viewParty(element)"
+                  >
+                    <i class="fa fa-eye"></i>
+                  </button>
 
-                            </ng-container>
-
-
-                            <!-- ========================= -->
-                            <!-- STATUS -->
-                            <!-- ========================= -->
-
-                            <ng-container matColumnDef="status">
-
-                                <th mat-header-cell *matHeaderCellDef>
-
-                                    Status
-
-                                </th>
-
-                                <td mat-cell *matCellDef="
-                                        let element
-                                    ">
-
-                                    <span class="status-badge" [ngClass]="{
-                                            'status-active':
-                                                element.status === 'Active',
-
-                                            'status-inactive':
-                                                element.status !== 'Active'
-                                        }">
-
-                                        {{
-                                        element.status
-                                        || '-'
-                                        }}
-
-                                    </span>
-
-                                </td>
-
-                            </ng-container>
-
-
-                            <!-- ========================= -->
-                            <!-- CREATED DATE -->
-                            <!-- ========================= -->
-
-                            <ng-container matColumnDef="createdAt">
-
-                                <th mat-header-cell *matHeaderCellDef mat-sort-header>
-
-                                    Created Date
-
-                                </th>
-
-                                <td mat-cell *matCellDef="
-                                        let element
-                                    ">
-
-                                    {{
-                                    element.createdAt
-                                    ? (
-                                    element.createdAt
-                                    | date:'dd-MM-yyyy'
-                                    )
-                                    : '-'
-                                    }}
-
-                                </td>
-
-                            </ng-container>
-
-
-                            <!-- ========================= -->
-                            <!-- ACTIONS -->
-                            <!-- ========================= -->
-
-                            <ng-container matColumnDef="actions">
-
-                                <th mat-header-cell *matHeaderCellDef class="action-header">
-
-                                    Actions
-
-                                </th>
-
-                                <td mat-cell *matCellDef="
-                                        let element
-                                    " class="action-cell">
-
-
-                                    <button type="button" class="action-btn view-btn" title="View"
-                                        (click)="viewParty(element)">
-
-                                        <i class="fa fa-eye"></i>
-
-                                    </button>
-
-
-                                    <!-- <button type="button" class="action-btn edit-btn" title="Edit"
+                  <!-- <button type="button" class="action-btn edit-btn" title="Edit"
                                         (click)="editParty(element)">
 
                                         <i class="fa fa-edit"></i>
 
                                     </button> -->
 
-
-                                    <!-- <button type="button" class="action-btn delete-btn" title="Delete"
+                  <!-- <button type="button" class="action-btn delete-btn" title="Delete"
                                         (click)="deleteParty(element)">
 
                                         <i class="fa fa-trash"></i>
 
                                     </button> -->
+                </td>
+              </ng-container>
 
-                                </td>
+              <!-- ========================= -->
+              <!-- HEADER -->
+              <!-- ========================= -->
 
-                            </ng-container>
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
 
+              <!-- ========================= -->
+              <!-- ROW -->
+              <!-- ========================= -->
 
-                            <!-- ========================= -->
-                            <!-- HEADER -->
-                            <!-- ========================= -->
+              <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
 
-                            <tr mat-header-row *matHeaderRowDef="
-                                    displayedColumns
-                                ">
+              <!-- ========================= -->
+              <!-- NO DATA -->
+              <!-- ========================= -->
 
-                            </tr>
+              <tr class="mat-row" *matNoDataRow>
+                <td
+                  class="mat-cell no-data-cell"
+                  [attr.colspan]="displayedColumns.length"
+                >
+                  <div class="no-data">
+                    <i class="fa fa-store"></i>
 
+                    <h4>No Parties Found</h4>
 
-                            <!-- ========================= -->
-                            <!-- ROW -->
-                            <!-- ========================= -->
+                    <p>No parties match your search.</p>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </div>
 
-                            <tr mat-row *matRowDef="
-                                    let row;
-                                    columns: displayedColumns
-                                ">
+          <!-- ========================= -->
+          <!-- PAGINATOR -->
+          <!-- ========================= -->
 
-                            </tr>
-
-
-                            <!-- ========================= -->
-                            <!-- NO DATA -->
-                            <!-- ========================= -->
-
-                            <tr class="mat-row" *matNoDataRow>
-
-                                <td class="mat-cell no-data-cell" [attr.colspan]="
-                                        displayedColumns.length
-                                    ">
-
-                                    <div class="no-data">
-
-                                        <i class="fa fa-store"></i>
-
-                                        <h4>
-                                            No Parties Found
-                                        </h4>
-
-                                        <p>
-                                            No parties match your search.
-                                        </p>
-
-                                    </div>
-
-                                </td>
-
-                            </tr>
-
-
-                        </table>
-
-                    </div>
-
-
-                    <!-- ========================= -->
-                    <!-- PAGINATOR -->
-                    <!-- ========================= -->
-
-                    <mat-paginator [pageSizeOptions]="[
-                            10,
-                            20,
-                            50,
-                            100
-                        ]" showFirstLastButtons>
-
-                    </mat-paginator>
-
-
-                </div>
-
-            </div>
-
-
+          <mat-paginator
+            [pageSizeOptions]="[10, 20, 50, 100]"
+            showFirstLastButtons
+          >
+          </mat-paginator>
         </div>
-
+      </div>
     </div>
-
+  </div>
 </div>
