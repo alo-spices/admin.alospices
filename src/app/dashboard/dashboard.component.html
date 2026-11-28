@@ -3,172 +3,150 @@
 <!-- ========================================================= -->
 
 <div class="admin-layout">
-
-
-    <!-- ===================================================== -->
-    <!-- SIDEBAR -->
-    <!-- ===================================================== -->
-
-    <aside class="sidebar" [class.collapsed]="sidebarCollapsed" [class.hover-expand]="isSidebarHovered"
-        (mouseenter)="onSidebarEnter()" (mouseleave)="onSidebarLeave()">
-
-
-        <!-- ================================================= -->
-        <!-- LOGO -->
-        <!-- ================================================= -->
-
-        <div class="sidebar-logo">
-
-            <div class="logo-icon">
-
-                <img src="../../assets/Images/alo.png" alt="Tin Spice Logo">
-
-                <p>Alo Spices Admin Panel</p>
-
-            </div>
-
-        </div>
-
-
-        <!-- ================================================= -->
-        <!-- SIDEBAR MENU -->
-        <!-- ================================================= -->
-
-        <nav class="sidebar-menu">
-
-
-
-            <a class="menu-item" routerLink="/admin/dashboard" routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: true }" *ngIf="hasRole('Admin')">
-
-                <i class="fas fa-home"></i>
-
-                <span *ngIf="!sidebarCollapsed || isSidebarHovered">
-                    Dashboard
-                </span>
-
-            </a>
-            <a class="menu-item" routerLink="/admin/warehouse-dashboard" routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: true }" *ngIf="hasRole('WarehouseManager')">
-
-                <i class="fas fa-home"></i>
-
-                <span *ngIf="!sidebarCollapsed || isSidebarHovered">
-                    Dashboard
-                </span>
-
-            </a>
-
-
-
-            <!-- ================================================= -->
-            <!-- ADMIN SECTION -->
-            <!-- ================================================= -->
-
-
-            <!-- ================================================= -->
-            <!-- MASTERS -->
-            <!-- ADMIN ONLY -->
-            <!-- ================================================= -->
-
-            <details class="sidebar-group" *ngIf="hasRole('Admin')">
-
-                <summary class="group-header">
-
-                    <div class="group-left">
-
-                        <i class="fas fa-database"></i>
-
-                        <span>
-                            Masters
-                        </span>
-
-                    </div>
-
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <!-- Brand -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/brand-list" routerLinkActive="active">
-
-                    <i class="fas fa-tags"></i>
-
-                    <span>
-                        Brand
-                    </span>
-
-                </a>
-
-
-                <!-- Category -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/category" routerLinkActive="active">
-
-                    <i class="fas fa-layer-group"></i>
-
-                    <span>
-                        Category
-                    </span>
-
-                </a>
-
-
-                <!-- Supplier -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/supplier-list" routerLinkActive="active">
-
-                    <i class="fas fa-truck"></i>
-
-                    <span>
-                        Supplier
-                    </span>
-
-                </a>
-
-
-                <!-- Warehouse -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/warehouse-list" routerLinkActive="active">
-
-                    <i class="fas fa-warehouse"></i>
-
-                    <span>
-                        Warehouse
-                    </span>
-
-                </a>
-
-
-                <!-- Raw Material -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/rawmaterial-list" routerLinkActive="active">
-
-                    <i class="fas fa-cubes"></i>
-
-                    <span>
-                        Raw Material
-                    </span>
-
-                </a>
-
-
-                <!-- Product -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/product" routerLinkActive="active">
-
-                    <i class="fas fa-box-open"></i>
-
-                    <span>
-                        Product
-                    </span>
-
-                </a>
-
-            </details>
-            <!-- <details class="sidebar-group" *ngIf="hasRole('Admin')">
+  <!-- ===================================================== -->
+  <!-- SIDEBAR -->
+  <!-- ===================================================== -->
+
+  <aside
+    class="sidebar"
+    [class.collapsed]="sidebarCollapsed"
+    [class.hover-expand]="isSidebarHovered"
+    (mouseenter)="onSidebarEnter()"
+    (mouseleave)="onSidebarLeave()"
+  >
+    <!-- ================================================= -->
+    <!-- LOGO -->
+    <!-- ================================================= -->
+
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <img src="../../assets/Images/alo.png" alt="Tin Spice Logo" />
+
+        <p>Alo Spices Admin Panel</p>
+      </div>
+    </div>
+
+    <!-- ================================================= -->
+    <!-- SIDEBAR MENU -->
+    <!-- ================================================= -->
+
+    <nav class="sidebar-menu">
+      <a
+        class="menu-item"
+        routerLink="/admin/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        *ngIf="hasRole('Admin')"
+      >
+        <i class="fas fa-home"></i>
+
+        <span *ngIf="!sidebarCollapsed || isSidebarHovered"> Dashboard </span>
+      </a>
+      <a
+        class="menu-item"
+        routerLink="/admin/warehouse-dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        *ngIf="hasRole('WarehouseManager')"
+      >
+        <i class="fas fa-home"></i>
+
+        <span *ngIf="!sidebarCollapsed || isSidebarHovered"> Dashboard </span>
+      </a>
+
+      <!-- ================================================= -->
+      <!-- ADMIN SECTION -->
+      <!-- ================================================= -->
+
+      <!-- ================================================= -->
+      <!-- MASTERS -->
+      <!-- ADMIN ONLY -->
+      <!-- ================================================= -->
+
+      <details class="sidebar-group" *ngIf="hasRole('Admin')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-database"></i>
+
+            <span> Masters </span>
+          </div>
+
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
+
+        <!-- Brand -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/brand-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-tags"></i>
+
+          <span> Brand </span>
+        </a>
+
+        <!-- Category -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/category"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-layer-group"></i>
+
+          <span> Category </span>
+        </a>
+
+        <!-- Supplier -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/supplier-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-truck"></i>
+
+          <span> Supplier </span>
+        </a>
+
+        <!-- Warehouse -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/warehouse-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-warehouse"></i>
+
+          <span> Warehouse </span>
+        </a>
+
+        <!-- Raw Material -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/rawmaterial-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-cubes"></i>
+
+          <span> Raw Material </span>
+        </a>
+
+        <!-- Product -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/product"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-box-open"></i>
+
+          <span> Product </span>
+        </a>
+      </details>
+      <!-- <details class="sidebar-group" *ngIf="hasRole('Admin')">
 
                 <summary class="group-header">
 
@@ -201,135 +179,109 @@
 
             </details> -->
 
-
-
-            <!-- ================================================= -->
-            <!-- ADMIN INVENTORY -->
-            <!-- ADMIN ONLY -->
-            <!-- ================================================= -->
-            <!-- ==========================================
+      <!-- ================================================= -->
+      <!-- ADMIN INVENTORY -->
+      <!-- ADMIN ONLY -->
+      <!-- ================================================= -->
+      <!-- ==========================================
      ADMIN INVENTORY
 ========================================== -->
 
-            <details class="sidebar-group" *ngIf="hasRole('Admin')">
+      <details class="sidebar-group" *ngIf="hasRole('Admin')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-boxes"></i>
 
-                <summary class="group-header">
+            <span> Admin Inventory </span>
+          </div>
 
-                    <div class="group-left">
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
 
-                        <i class="fas fa-boxes"></i>
-
-                        <span>
-                            Admin Inventory
-                        </span>
-
-                    </div>
-
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <!-- ======================================
+        <!-- ======================================
          STOCK RECEIVE
     ======================================= -->
 
-                <a class="menu-item submenu-item" routerLink="/admin/stockReceive-list" routerLinkActive="active">
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/stockReceive-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-arrow-circle-down"></i>
 
-                    <i class="fas fa-arrow-circle-down"></i>
+          <span> Stock Receive </span>
+        </a>
 
-                    <span>
-                        Stock Receive
-                    </span>
-
-                </a>
-
-
-                <!-- ======================================
+        <!-- ======================================
          RAW MATERIAL STOCK
     ======================================= -->
 
-                <a class="menu-item submenu-item" routerLink="/admin/current-raw-material-stock"
-                    routerLinkActive="active">
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/current-raw-material-stock"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-cubes"></i>
 
-                    <i class="fas fa-cubes"></i>
+          <span> Raw Material Stock </span>
+        </a>
 
-                    <span>
-                        Raw Material Stock
-                    </span>
-
-                </a>
-
-
-                <!-- ======================================
+        <!-- ======================================
          FINISHED GOODS
     ======================================= -->
 
-                <a class="menu-item submenu-item" routerLink="/admin/finished-goods-stock" routerLinkActive="active">
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/finished-goods-stock"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-boxes"></i>
 
-                    <i class="fas fa-boxes"></i>
+          <span> Finished Goods Stock </span>
+        </a>
 
-                    <span>
-                        Finished Goods Stock
-                    </span>
-
-                </a>
-
-
-                <!-- ======================================
+        <!-- ======================================
          STOCK TRANSFER DROPDOWN
     ======================================= -->
 
-                <details class="nested-sidebar-group">
+        <details class="nested-sidebar-group">
+          <summary class="nested-group-header">
+            <div class="nested-group-left">
+              <i class="fas fa-exchange-alt"></i>
 
-                    <summary class="nested-group-header">
+              <span> Stock Transfer </span>
+            </div>
 
-                        <div class="nested-group-left">
+            <i class="fas fa-chevron-right nested-group-arrow"></i>
+          </summary>
 
-                            <i class="fas fa-exchange-alt"></i>
+          <!-- Create Stock Transfer -->
 
-                            <span>
-                                Stock Transfer
-                            </span>
+          <a
+            class="menu-item nested-submenu-item"
+            routerLink="/admin/create-stock-transfer"
+            routerLinkActive="active"
+          >
+            <i class="fas fa-plus-circle"></i>
 
-                        </div>
+            <span> Create Stock Transfer </span>
+          </a>
 
-                        <i class="fas fa-chevron-right nested-group-arrow"></i>
+          <!-- All Stock Transfers -->
 
-                    </summary>
+          <a
+            class="menu-item nested-submenu-item"
+            routerLink="/admin/all-stock-transfer"
+            routerLinkActive="active"
+          >
+            <i class="fas fa-list"></i>
 
+            <span> All Stock Transfers </span>
+          </a>
 
-                    <!-- Create Stock Transfer -->
+          <!-- Transfer History -->
 
-                    <a class="menu-item nested-submenu-item" routerLink="/admin/create-stock-transfer"
-                        routerLinkActive="active">
-
-                        <i class="fas fa-plus-circle"></i>
-
-                        <span>
-                            Create Stock Transfer
-                        </span>
-
-                    </a>
-
-
-                    <!-- All Stock Transfers -->
-
-                    <a class="menu-item nested-submenu-item" routerLink="/admin/all-stock-transfer"
-                        routerLinkActive="active">
-
-                        <i class="fas fa-list"></i>
-
-                        <span>
-                            All Stock Transfers
-                        </span>
-
-                    </a>
-
-
-                    <!-- Transfer History -->
-
-                    <!-- <a class="menu-item nested-submenu-item" routerLink="/admin/transfer-stock-history"
+          <!-- <a class="menu-item nested-submenu-item" routerLink="/admin/transfer-stock-history"
                         routerLinkActive="active">
 
                         <i class="fas fa-history"></i>
@@ -339,152 +291,122 @@
                         </span>
 
                     </a> -->
+        </details>
+      </details>
 
-                </details>
+      <!-- ================================================= -->
+      <!-- PRODUCTION MANAGEMENT -->
+      <!-- ADMIN ONLY -->
+      <!-- ================================================= -->
 
-            </details>
+      <details class="sidebar-group" *ngIf="hasRole('Admin')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-industry"></i>
 
+            <span> Production Management </span>
+          </div>
 
-            <!-- ================================================= -->
-            <!-- PRODUCTION MANAGEMENT -->
-            <!-- ADMIN ONLY -->
-            <!-- ================================================= -->
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
 
-            <details class="sidebar-group" *ngIf="hasRole('Admin')">
+        <!-- Create Production Instruction -->
 
-                <summary class="group-header">
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/production-instructions"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-clipboard-list"></i>
 
-                    <div class="group-left">
+          <span> Create Production Instruction </span>
+        </a>
 
-                        <i class="fas fa-industry"></i>
+        <!-- Production Monitoring -->
 
-                        <span>
-                            Production Management
-                        </span>
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/production-monitoring"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-history"></i>
 
-                    </div>
+          <span> Production Monitoring </span>
+        </a>
+      </details>
 
-                    <i class="fas fa-chevron-right group-arrow"></i>
+      <!-- ================================================= -->
+      <!-- WAREHOUSE MANAGEMENT -->
+      <!-- ADMIN ONLY -->
+      <!-- ================================================= -->
 
-                </summary>
+      <details class="sidebar-group" *ngIf="hasRole('Admin')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-warehouse"></i>
 
+            <span> Warehouse Management </span>
+          </div>
 
-                <!-- Create Production Instruction -->
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
 
-                <a class="menu-item submenu-item" routerLink="/admin/production-instructions" routerLinkActive="active">
+        <!-- Warehouse Raw Material -->
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/warehouse"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-layer-group"></i>
 
-                    <i class="fas fa-clipboard-list"></i>
+          <span> Wearhouse List </span>
+        </a>
+        <!-- Warehouse Raw Material -->
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/warehouse-logins-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-layer-group"></i>
 
-                    <span>
-                        Create Production Instruction
-                    </span>
+          <span> Wearhouse Logins List </span>
+        </a>
+        <!-- Warehouse Raw Material -->
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/add-warehouse-logins"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-layer-group"></i>
 
-                </a>
+          <span> Wearhouse Generate Logins </span>
+        </a>
 
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/warehouse-raw-material-stock"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-cubes"></i>
 
-                <!-- Production Monitoring -->
+          <span> Warehouse Raw Material Stock </span>
+        </a>
 
-                <a class="menu-item submenu-item" routerLink="/admin/production-monitoring" routerLinkActive="active">
+        <!-- Warehouse Finished Goods -->
 
-                    <i class="fas fa-history"></i>
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/warehouse-finished-goods-stock"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-boxes"></i>
 
-                    <span>
-                        Production Monitoring
-                    </span>
+          <span> Warehouse Finished Goods Stock </span>
+        </a>
 
-                </a>
+        <!-- Assigned Production -->
 
-            </details>
-
-
-
-            <!-- ================================================= -->
-            <!-- WAREHOUSE MANAGEMENT -->
-            <!-- ADMIN ONLY -->
-            <!-- ================================================= -->
-
-            <details class="sidebar-group" *ngIf="hasRole('Admin')">
-
-                <summary class="group-header">
-
-                    <div class="group-left">
-
-                        <i class="fas fa-warehouse"></i>
-
-                        <span>
-                            Warehouse Management
-                        </span>
-
-                    </div>
-
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <!-- Warehouse Raw Material -->
-                <a class="menu-item submenu-item" routerLink="/admin/warehouse" routerLinkActive="active">
-
-                    <i class="fas fa-layer-group"></i>
-
-                    <span>
-                        Wearhouse List
-                    </span>
-
-                </a>
-                <!-- Warehouse Raw Material -->
-                <a class="menu-item submenu-item" routerLink="/admin/warehouse-logins-list" routerLinkActive="active">
-
-                    <i class="fas fa-layer-group"></i>
-
-                    <span>
-                        Wearhouse Logins List
-                    </span>
-
-                </a>
-                <!-- Warehouse Raw Material -->
-                <a class="menu-item submenu-item" routerLink="/admin/add-warehouse-logins" routerLinkActive="active">
-
-                    <i class="fas fa-layer-group"></i>
-
-                    <span>
-                        Wearhouse Generate Logins
-                    </span>
-
-                </a>
-
-
-
-
-                <a class="menu-item submenu-item" routerLink="/admin/warehouse-raw-material-stock"
-                    routerLinkActive="active">
-
-                    <i class="fas fa-cubes"></i>
-
-                    <span>
-                        Warehouse Raw Material Stock
-                    </span>
-
-                </a>
-
-
-                <!-- Warehouse Finished Goods -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/warehouse-finished-goods-stock"
-                    routerLinkActive="active">
-
-                    <i class="fas fa-boxes"></i>
-
-                    <span>
-                        Warehouse Finished Goods Stock
-                    </span>
-
-                </a>
-
-
-                <!-- Assigned Production -->
-
-                <!-- <a class="menu-item submenu-item" routerLink="/admin/warehouse-production-assigned"
+        <!-- <a class="menu-item submenu-item" routerLink="/admin/warehouse-production-assigned"
                     routerLinkActive="active">
 
                     <i class="fas fa-clipboard-check"></i>
@@ -494,64 +416,51 @@
                     </span>
 
                 </a> -->
+      </details>
 
-            </details>
+      <!-- ================================================= -->
+      <!-- EMPLOYEE MANAGEMENT -->
+      <!-- ADMIN ONLY -->
+      <!-- ================================================= -->
 
+      <details class="sidebar-group" *ngIf="hasRole('Admin')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-users"></i>
 
+            <span> Employee Management </span>
+          </div>
 
-            <!-- ================================================= -->
-            <!-- EMPLOYEE MANAGEMENT -->
-            <!-- ADMIN ONLY -->
-            <!-- ================================================= -->
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
 
-            <details class="sidebar-group" *ngIf="hasRole('Admin')">
+        <!-- Employees -->
 
-                <summary class="group-header">
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/users-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-users"></i>
 
-                    <div class="group-left">
+          <span> Employees </span>
+        </a>
 
-                        <i class="fas fa-users"></i>
+        <!-- Add Employee -->
 
-                        <span>
-                            Employee Management
-                        </span>
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/add-user"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-user-plus"></i>
 
-                    </div>
+          <span> Add Employee </span>
+        </a>
 
-                    <i class="fas fa-chevron-right group-arrow"></i>
+        <!-- Employee Assignment -->
 
-                </summary>
-
-
-                <!-- Employees -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/users-list" routerLinkActive="active">
-
-                    <i class="fas fa-users"></i>
-
-                    <span>
-                        Employees
-                    </span>
-
-                </a>
-
-
-                <!-- Add Employee -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/add-user" routerLinkActive="active">
-
-                    <i class="fas fa-user-plus"></i>
-
-                    <span>
-                        Add Employee
-                    </span>
-
-                </a>
-
-
-                <!-- Employee Assignment -->
-
-                <!-- <a class="menu-item submenu-item" routerLink="/admin/employee-assignment" routerLinkActive="active">
+        <!-- <a class="menu-item submenu-item" routerLink="/admin/employee-assignment" routerLinkActive="active">
 
                     <i class="fas fa-user-cog"></i>
 
@@ -560,187 +469,212 @@
                     </span>
 
                 </a> -->
-
-            </details>
-
-
-
-            <!-- ================================================= -->
-            <!-- DISTRIBUTOR MANAGEMENT -->
-            <!-- ADMIN ONLY -->
-            <!-- ================================================= -->
-
-            <details class="sidebar-group" *ngIf="hasRole('Admin')">
-
-                <summary class="group-header">
-
-                    <div class="group-left">
-
-                        <i class="fas fa-user-tie"></i>
-
-                        <span>
-                            Distributor Management
-                        </span>
-
-                    </div>
-
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <!-- Distributor List -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/distributors-list" routerLinkActive="active">
-
-                    <i class="fas fa-users"></i>
-
-                    <span>
-                        Distributors
-                    </span>
-
-                </a>
-
-
-                <!-- Assigned Employees -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/distributor-assinged-employees"
-                    routerLinkActive="active">
-
-                    <i class="fas fa-user-friends"></i>
-
-                    <span>
-                        Assigned Employees
-                    </span>
-
-                </a>
-                <a class="menu-item submenu-item" routerLink="/admin/create-stock-transfer" routerLinkActive="active">
-
-                    <i class="fas fa-exchange-alt"></i>
-
-                    <span>
-                        Stock Transfer
-                    </span>
-
-                </a>
-
-                <!-- Distributor Stock -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/distributores-stock-list"
-                    routerLinkActive="active">
-
-                    <i class="fas fa-boxes"></i>
-
-                    <span>
-                        Distributor Stock
-                    </span>
-
-                </a>
-
-
-                <!-- Stock Transfer -->
-
-
-
-            </details>
-
-
-
-            <!-- ================================================= -->
-            <!-- FIELD MANAGEMENT -->
-            <!-- ADMIN ONLY -->
-            <!-- ================================================= -->
-
-            <details class="sidebar-group" *ngIf="hasRole('Admin')">
-
-                <summary class="group-header">
-
-                    <div class="group-left">
-
-                        <i class="fas fa-map-marked-alt"></i>
-
-                        <span>
-                            Field Management
-                        </span>
-
-                    </div>
-
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <!-- Areas -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/areas-list" routerLinkActive="active">
-
-                    <i class="fas fa-map-marker-alt"></i>
-
-                    <span>
-                        Areas
-                    </span>
-
-                </a>
-
-
-                <!-- Routes -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/routes-list" routerLinkActive="active">
-
-                    <i class="fas fa-route"></i>
-
-                    <span>
-                        Routes
-                    </span>
-
-                </a>
-
-
-                <!-- Beat Plans -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/beat-plan-list" routerLinkActive="active">
-
-                    <i class="fas fa-calendar-alt"></i>
-
-                    <span>
-                        Sales Man Beat Plans
-                    </span>
-
-                </a>
-                <a class="menu-item submenu-item" routerLink="/admin/delivery-boy-beat-plan-list"
-                    routerLinkActive="active">
-
-                    <i class="fas fa-calendar-alt"></i>
-
-                    <span>
-                        Delivery Boy Beat Plans
-                    </span>
-
-                </a>
-
-
-                <!-- Parties -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/parties-list" routerLinkActive="active">
-
-                    <i class="fas fa-store"></i>
-
-                    <span>
-                        Parties
-                    </span>
-
-                </a>
-
-            </details>
-
-
-
-            <!-- ================================================= -->
-            <!-- SHOP MANAGEMENT -->
-            <!-- ADMIN / DISTRIBUTOR -->
-            <!-- ================================================= -->
-
-            <!-- <details class="sidebar-group" *ngIf="hasRole('Admin', 'Distributor')">
+      </details>
+
+      <!-- ================================================= -->
+      <!-- DISTRIBUTOR MANAGEMENT -->
+      <!-- ADMIN ONLY -->
+      <!-- ================================================= -->
+
+      <details class="sidebar-group" *ngIf="hasRole('Admin')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-user-tie"></i>
+
+            <span> Distributor Management </span>
+          </div>
+
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
+
+        <!-- Distributor List -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/distributors-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-users"></i>
+
+          <span> Distributors </span>
+        </a>
+
+        <!-- Assigned Employees -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/distributor-assinged-employees"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-user-friends"></i>
+
+          <span> Assigned Employees </span>
+        </a>
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/create-stock-transfer"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-exchange-alt"></i>
+
+          <span> Stock Transfer </span>
+        </a>
+
+        <!-- Distributor Stock -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/distributores-stock-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-boxes"></i>
+
+          <span> Distributor Stock </span>
+        </a>
+
+        <!-- Stock Transfer -->
+      </details>
+
+      <details class="sidebar-group" *ngIf="hasRole('Admin')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-user-tie"></i>
+
+            <span> Stockist Management </span>
+          </div>
+
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
+
+        <!-- Stockist List -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/stockists-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-users"></i>
+
+          <span> Stockists </span>
+        </a>
+
+        <!-- Assigned Employees -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/stockist-assigned-employees"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-user-friends"></i>
+
+          <span> Assigned Employees </span>
+        </a>
+
+        <!-- Stock Transfer -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/create-stock-transfer"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-exchange-alt"></i>
+
+          <span> Stock Transfer </span>
+        </a>
+
+        <!-- Stockist Stock -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/stockist-stock-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-boxes"></i>
+
+          <span> Stockist Stock </span>
+        </a>
+      </details>
+
+      <!-- ================================================= -->
+      <!-- FIELD MANAGEMENT -->
+      <!-- ADMIN ONLY -->
+      <!-- ================================================= -->
+
+      <details class="sidebar-group" *ngIf="hasRole('Admin')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-map-marked-alt"></i>
+
+            <span> Field Management </span>
+          </div>
+
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
+
+        <!-- Areas -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/areas-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-map-marker-alt"></i>
+
+          <span> Areas </span>
+        </a>
+
+        <!-- Routes -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/routes-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-route"></i>
+
+          <span> Routes </span>
+        </a>
+
+        <!-- Beat Plans -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/beat-plan-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-calendar-alt"></i>
+
+          <span> Sales Man Beat Plans </span>
+        </a>
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/delivery-boy-beat-plan-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-calendar-alt"></i>
+
+          <span> Delivery Boy Beat Plans </span>
+        </a>
+
+        <!-- Parties -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/parties-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-store"></i>
+
+          <span> Parties </span>
+        </a>
+      </details>
+
+      <!-- ================================================= -->
+      <!-- SHOP MANAGEMENT -->
+      <!-- ADMIN / DISTRIBUTOR -->
+      <!-- ================================================= -->
+
+      <!-- <details class="sidebar-group" *ngIf="hasRole('Admin', 'Distributor')">
 
                 <summary class="group-header">
 
@@ -771,126 +705,101 @@
 
             </details> -->
 
+      <!-- ================================================= -->
+      <!-- SALES -->
+      <!-- ADMIN / DISTRIBUTOR -->
+      <!-- ================================================= -->
 
-
-            <!-- ================================================= -->
-            <!-- SALES -->
-            <!-- ADMIN / DISTRIBUTOR -->
-            <!-- ================================================= -->
-
-            <!-- ==========================================
+      <!-- ==========================================
          DISTRIBUTOR - MY STOCK
     ========================================== -->
 
-            <details class="sidebar-group" *ngIf="hasRole('Distributor')">
+      <details class="sidebar-group" *ngIf="hasRole('Distributor')">
+        <!-- Parent Group -->
 
-                <!-- Parent Group -->
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-boxes"></i>
 
-                <summary class="group-header">
+            <span> My Stock </span>
+          </div>
 
-                    <div class="group-left">
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
 
-                        <i class="fas fa-boxes"></i>
-
-                        <span>
-                            My Stock
-                        </span>
-
-                    </div>
-
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <!-- ==========================================
+        <!-- ==========================================
              INCOMING TRANSFERS
         =========================================== -->
 
-                <a class="menu-item submenu-item" routerLink="/admin/distributor-incoming-stock"
-                    routerLinkActive="active">
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/distributor-incoming-stock"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-truck-loading"></i>
 
-                    <i class="fas fa-truck-loading"></i>
+          <span> Incoming Transfers </span>
+        </a>
 
-                    <span>
-                        Incoming Transfers
-                    </span>
-
-                </a>
-
-
-                <!-- ==========================================
+        <!-- ==========================================
              CURRENT STOCK
         =========================================== -->
 
-                <a class="menu-item submenu-item" routerLink="/admin/distributor-my-stock" routerLinkActive="active">
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/distributor-my-stock"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-boxes"></i>
 
-                    <i class="fas fa-boxes"></i>
+          <span> Current Stock </span>
+        </a>
 
-                    <span>
-                        Current Stock
-                    </span>
-
-                </a>
-
-
-                <!-- ==========================================
+        <!-- ==========================================
              STOCK HISTORY
         =========================================== -->
 
-                <a class="menu-item submenu-item" routerLink="/admin/distributor-stock-history"
-                    routerLinkActive="active">
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/distributor-stock-history"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-history"></i>
 
-                    <i class="fas fa-history"></i>
+          <span> Stock History </span>
+        </a>
+      </details>
 
-                    <span>
-                        Stock History
-                    </span>
+      <!-- ================================================= -->
+      <!-- DISTRIBUTOR EMPLOYEES -->
+      <!-- DISTRIBUTOR ONLY -->
+      <!-- ================================================= -->
 
-                </a>
+      <details class="sidebar-group" *ngIf="hasRole('Distributor')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-users"></i>
 
-            </details>
+            <span> My Employees </span>
+          </div>
 
-            <!-- ================================================= -->
-            <!-- DISTRIBUTOR EMPLOYEES -->
-            <!-- DISTRIBUTOR ONLY -->
-            <!-- ================================================= -->
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
 
-            <details class="sidebar-group" *ngIf="hasRole('Distributor')">
+        <!-- My Employees -->
 
-                <summary class="group-header">
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/distributor-my-employees"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-users"></i>
 
-                    <div class="group-left">
+          <span> My Employees </span>
+        </a>
 
-                        <i class="fas fa-users"></i>
-
-                        <span>
-                            My Employees
-                        </span>
-
-                    </div>
-
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <!-- My Employees -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/distributor-my-employees"
-                    routerLinkActive="active">
-
-                    <i class="fas fa-users"></i>
-
-                    <span>
-                        My Employees
-                    </span>
-
-                </a>
-
-
-                <!-- Employee Stock -->
-                <!-- 
+        <!-- Employee Stock -->
+        <!-- 
                 <a class="menu-item submenu-item" routerLink="/distributor/employee-stock" routerLinkActive="active">
 
                     <i class="fas fa-box-open"></i>
@@ -901,10 +810,9 @@
 
                 </a> -->
 
+        <!-- Employee Orders -->
 
-                <!-- Employee Orders -->
-
-                <!-- <a class="menu-item submenu-item" routerLink="/distributor/employee-orders" routerLinkActive="active">
+        <!-- <a class="menu-item submenu-item" routerLink="/distributor/employee-orders" routerLinkActive="active">
 
                     <i class="fas fa-shopping-bag"></i>
 
@@ -913,43 +821,33 @@
                     </span>
 
                 </a> -->
+      </details>
+      <details class="sidebar-group" *ngIf="hasRole('Distributor')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-shopping-cart"></i>
 
-            </details>
-            <details class="sidebar-group" *ngIf="hasRole('Distributor')">
+            <span> Sales </span>
+          </div>
 
-                <summary class="group-header">
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
 
-                    <div class="group-left">
+        <!-- Orders -->
 
-                        <i class="fas fa-shopping-cart"></i>
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/distributor-orders"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-shopping-bag"></i>
 
-                        <span>
-                            Sales
-                        </span>
+          <span> Orders </span>
+        </a>
 
-                    </div>
+        <!-- Invoice -->
 
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <!-- Orders -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/distributor-orders" routerLinkActive="active">
-
-                    <i class="fas fa-shopping-bag"></i>
-
-                    <span>
-                        Orders
-                    </span>
-
-                </a>
-
-
-                <!-- Invoice -->
-
-                <!-- <a class="menu-item submenu-item" routerLink="/distributor/invoice" routerLinkActive="active">
+        <!-- <a class="menu-item submenu-item" routerLink="/distributor/invoice" routerLinkActive="active">
 
                     <i class="fas fa-file-invoice"></i>
 
@@ -958,215 +856,167 @@
                     </span>
 
                 </a> -->
-
-            </details>
-
-
-            <!-- ================================================= -->
-            <!-- COLLECTIONS -->
-            <!-- ADMIN / DISTRIBUTOR -->
-            <!-- ================================================= -->
-
-            <details class="sidebar-group" *ngIf="hasRole('Admin')">
-
-                <summary class="group-header">
-
-                    <div class="group-left">
-
-                        <i class="fas fa-money-bill-wave"></i>
-
-                        <span>
-                            Collections
-                        </span>
-
-                    </div>
-
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <!-- Collections -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/collections" routerLinkActive="active">
-
-                    <i class="fas fa-receipt"></i>
-
-                    <span>
-                        Collections
-                    </span>
-
-                </a>
-
-
-                <!-- Outstanding -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/outstandings" routerLinkActive="active">
-
-                    <i class="fas fa-file-invoice-dollar"></i>
-
-                    <span>
-                        Outstanding
-                    </span>
-
-                </a>
-
-            </details>
-
-
-            <!-- ================================================= -->
-            <!-- COLLECTIONS -->
-            <!-- ADMIN / DISTRIBUTOR -->
-            <!-- ================================================= -->
-
-            <details class="sidebar-group" *ngIf="hasRole('Distributor')">
-
-                <summary class="group-header">
-
-                    <div class="group-left">
-
-                        <i class="fas fa-money-bill-wave"></i>
-
-                        <span>
-                            Collections
-                        </span>
-
-                    </div>
-
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <!-- Collections -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/distributor-collections" routerLinkActive="active">
-
-                    <i class="fas fa-receipt"></i>
-
-                    <span>
-                        Collections
-                    </span>
-
-                </a>
-
-
-                <!-- Outstanding -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/distributor-outstandings"
-                    routerLinkActive="active">
-
-                    <i class="fas fa-file-invoice-dollar"></i>
-
-                    <span>
-                        Outstanding
-                    </span>
-
-                </a>
-
-            </details>
-            <!-- ================================================= -->
-            <!-- DELIVERY MANAGEMENT -->
-            <!-- ADMIN / WAREHOUSE / DISTRIBUTOR -->
-            <!-- ================================================= -->
-
-            <details class="sidebar-group" *ngIf="hasRole('Admin', 'WarehouseManager')">
-
-                <summary class="group-header">
-
-                    <div class="group-left">
-
-                        <i class="fas fa-truck"></i>
-
-                        <span>
-                            Delivery Management
-                        </span>
-
-                    </div>
-
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <a class="menu-item submenu-item" routerLink="/admin/delivery-list" routerLinkActive="active">
-
-                    <i class="fas fa-truck-loading"></i>
-
-                    <span>
-                        Deliveries
-                    </span>
-
-                </a>
-
-            </details>
-            <details class="sidebar-group" *ngIf="hasRole('Distributor')">
-
-                <summary class="group-header">
-
-                    <div class="group-left">
-
-                        <i class="fas fa-truck"></i>
-
-                        <span>
-                            Delivery Management
-                        </span>
-
-                    </div>
-
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <a class="menu-item submenu-item" routerLink="/admin/distributor-deliveries-list"
-                    routerLinkActive="active">
-
-                    <i class="fas fa-truck-loading"></i>
-
-                    <span>
-                        Deliveries
-                    </span>
-
-                </a>
-
-            </details>
-            <details class="sidebar-group" *ngIf="hasRole('Admin')">
-
-                <summary class="group-header">
-
-                    <div class="group-left">
-
-                        <i class="fas fa-industry"></i>
-
-                        <span>
-                            Orders
-                        </span>
-
-                    </div>
-
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <!-- Assigned Production -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/orders" routerLinkActive="active">
-
-                    <i class="fas fa-clipboard-check"></i>
-
-                    <span>
-                        Orders List
-                    </span>
-
-                </a>
-            </details>
-            <!-- ================================================= -->
-            <!-- Employee Management -->
-            <!-- ================================================= -->
-
-            <!-- <details class="sidebar-group" ngIf="hasRole('Admin')">
+      </details>
+
+      <!-- ================================================= -->
+      <!-- COLLECTIONS -->
+      <!-- ADMIN / DISTRIBUTOR -->
+      <!-- ================================================= -->
+
+      <details class="sidebar-group" *ngIf="hasRole('Admin')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-money-bill-wave"></i>
+
+            <span> Collections </span>
+          </div>
+
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
+
+        <!-- Collections -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/collections"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-receipt"></i>
+
+          <span> Collections </span>
+        </a>
+
+        <!-- Outstanding -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/outstandings"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-file-invoice-dollar"></i>
+
+          <span> Outstanding </span>
+        </a>
+      </details>
+
+      <!-- ================================================= -->
+      <!-- COLLECTIONS -->
+      <!-- ADMIN / DISTRIBUTOR -->
+      <!-- ================================================= -->
+
+      <details class="sidebar-group" *ngIf="hasRole('Distributor')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-money-bill-wave"></i>
+
+            <span> Collections </span>
+          </div>
+
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
+
+        <!-- Collections -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/distributor-collections"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-receipt"></i>
+
+          <span> Collections </span>
+        </a>
+
+        <!-- Outstanding -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/distributor-outstandings"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-file-invoice-dollar"></i>
+
+          <span> Outstanding </span>
+        </a>
+      </details>
+      <!-- ================================================= -->
+      <!-- DELIVERY MANAGEMENT -->
+      <!-- ADMIN / WAREHOUSE / DISTRIBUTOR -->
+      <!-- ================================================= -->
+
+      <details
+        class="sidebar-group"
+        *ngIf="hasRole('Admin', 'WarehouseManager')"
+      >
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-truck"></i>
+
+            <span> Delivery Management </span>
+          </div>
+
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/delivery-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-truck-loading"></i>
+
+          <span> Deliveries </span>
+        </a>
+      </details>
+      <details class="sidebar-group" *ngIf="hasRole('Distributor')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-truck"></i>
+
+            <span> Delivery Management </span>
+          </div>
+
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/distributor-deliveries-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-truck-loading"></i>
+
+          <span> Deliveries </span>
+        </a>
+      </details>
+      <details class="sidebar-group" *ngIf="hasRole('Admin')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-industry"></i>
+
+            <span> Orders </span>
+          </div>
+
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
+
+        <!-- Assigned Production -->
+
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/orders"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-clipboard-check"></i>
+
+          <span> Orders List </span>
+        </a>
+      </details>
+      <!-- ================================================= -->
+      <!-- Employee Management -->
+      <!-- ================================================= -->
+
+      <!-- <details class="sidebar-group" ngIf="hasRole('Admin')">
 
                 <summary class="group-header">
 
@@ -1216,13 +1066,12 @@
 
             </details> -->
 
+      <!-- ================================================= -->
+      <!-- ANALYTICS -->
+      <!-- ADMIN / DISTRIBUTOR -->
+      <!-- ================================================= -->
 
-            <!-- ================================================= -->
-            <!-- ANALYTICS -->
-            <!-- ADMIN / DISTRIBUTOR -->
-            <!-- ================================================= -->
-
-            <!-- <a class="menu-item" *ngIf="hasRole('Admin', 'Distributor')" routerLink="/admin/analytics"
+      <!-- <a class="menu-item" *ngIf="hasRole('Admin', 'Distributor')" routerLink="/admin/analytics"
                 routerLinkActive="active">
 
                 <i class="fas fa-chart-line"></i>
@@ -1233,49 +1082,37 @@
 
             </a> -->
 
+      <!-- ================================================= -->
+      <!-- WAREHOUSE PRODUCTION -->
+      <!-- WAREHOUSE MANAGER ONLY -->
+      <!-- ================================================= -->
 
+      <details class="sidebar-group" *ngIf="hasRole('WarehouseManager')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-industry"></i>
 
-            <!-- ================================================= -->
-            <!-- WAREHOUSE PRODUCTION -->
-            <!-- WAREHOUSE MANAGER ONLY -->
-            <!-- ================================================= -->
+            <span> Warehouse Production </span>
+          </div>
 
-            <details class="sidebar-group" *ngIf="hasRole('WarehouseManager')">
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
 
-                <summary class="group-header">
+        <!-- Assigned Production -->
 
-                    <div class="group-left">
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/warehouse-production-assigned"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-clipboard-check"></i>
 
-                        <i class="fas fa-industry"></i>
+          <span> Assigned Production </span>
+        </a>
 
-                        <span>
-                            Warehouse Production
-                        </span>
+        <!-- Production Entry -->
 
-                    </div>
-
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <!-- Assigned Production -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/warehouse-production-assigned"
-                    routerLinkActive="active">
-
-                    <i class="fas fa-clipboard-check"></i>
-
-                    <span>
-                        Assigned Production
-                    </span>
-
-                </a>
-
-
-                <!-- Production Entry -->
-
-                <!-- <a class="menu-item submenu-item" routerLink="/warehouse/production-entry" routerLinkActive="active">
+        <!-- <a class="menu-item submenu-item" routerLink="/warehouse/production-entry" routerLinkActive="active">
 
                     <i class="fas fa-industry"></i>
 
@@ -1285,65 +1122,50 @@
 
                 </a> -->
 
+        <!-- Production History -->
 
-                <!-- Production History -->
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/warehouse-production-complete-list"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-history"></i>
 
-                <a class="menu-item submenu-item" routerLink="/admin/warehouse-production-complete-list"
-                    routerLinkActive="active">
+          <span> Production History </span>
+        </a>
+      </details>
 
-                    <i class="fas fa-history"></i>
+      <!-- ================================================= -->
+      <!-- WAREHOUSE INVENTORY -->
+      <!-- WAREHOUSE MANAGER ONLY -->
+      <!-- ================================================= -->
 
-                    <span>
-                        Production History
-                    </span>
+      <details class="sidebar-group" *ngIf="hasRole('WarehouseManager')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-warehouse"></i>
 
-                </a>
+            <span> Warehouse Inventory </span>
+          </div>
 
-            </details>
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
 
+        <!-- Raw Material Stock -->
 
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/warehouse-raw-material-stock"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-cubes"></i>
 
-            <!-- ================================================= -->
-            <!-- WAREHOUSE INVENTORY -->
-            <!-- WAREHOUSE MANAGER ONLY -->
-            <!-- ================================================= -->
+          <span> Raw Material Stock </span>
+        </a>
 
-            <details class="sidebar-group" *ngIf="hasRole('WarehouseManager')">
+        <!-- Finished Goods Stock -->
 
-                <summary class="group-header">
-
-                    <div class="group-left">
-
-                        <i class="fas fa-warehouse"></i>
-
-                        <span>
-                            Warehouse Inventory
-                        </span>
-
-                    </div>
-
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <!-- Raw Material Stock -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/warehouse-raw-material-stock"
-                    routerLinkActive="active">
-
-                    <i class="fas fa-cubes"></i>
-
-                    <span>
-                        Raw Material Stock
-                    </span>
-
-                </a>
-
-
-                <!-- Finished Goods Stock -->
-
-                <!-- <a class="menu-item submenu-item" routerLink="/admin/warehouse-finished-goods-stock"
+        <!-- <a class="menu-item submenu-item" routerLink="/admin/warehouse-finished-goods-stock"
                     routerLinkActive="active">
 
                     <i class="fas fa-boxes"></i>
@@ -1353,103 +1175,76 @@
                     </span>
 
                 </a> -->
+      </details>
 
-            </details>
+      <!-- ================================================= -->
+      <!-- WAREHOUSE ORDERS -->
+      <!-- WAREHOUSE MANAGER ONLY -->
+      <!-- ================================================= -->
 
+      <details class="sidebar-group" *ngIf="hasRole('WarehouseManager')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-shopping-bag"></i>
 
+            <span> Warehouse Orders </span>
+          </div>
 
-            <!-- ================================================= -->
-            <!-- WAREHOUSE ORDERS -->
-            <!-- WAREHOUSE MANAGER ONLY -->
-            <!-- ================================================= -->
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
 
-            <details class="sidebar-group" *ngIf="hasRole('WarehouseManager')">
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/orders"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-shopping-bag"></i>
 
-                <summary class="group-header">
+          <span> Orders </span>
+        </a>
 
-                    <div class="group-left">
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/pending-orders"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-clock"></i>
 
-                        <i class="fas fa-shopping-bag"></i>
+          <span> Pending Orders </span>
+        </a>
+      </details>
+      <details class="sidebar-group" *ngIf="hasRole('WarehouseManager')">
+        <summary class="group-header">
+          <div class="group-left">
+            <i class="fas fa-user-tie"></i>
 
-                        <span>
-                            Warehouse Orders
-                        </span>
+            <span> Distributor Management </span>
+          </div>
 
-                    </div>
+          <i class="fas fa-chevron-right group-arrow"></i>
+        </summary>
 
-                    <i class="fas fa-chevron-right group-arrow"></i>
+        <!-- Distributor List -->
 
-                </summary>
+        <a
+          class="menu-item submenu-item"
+          routerLink="/admin/warehouse-assigned-distributors"
+          routerLinkActive="active"
+        >
+          <i class="fas fa-users"></i>
 
+          <span> Distributors </span>
+        </a>
 
-                <a class="menu-item submenu-item" routerLink="/admin/orders" routerLinkActive="active">
+        <!-- Stock Transfer -->
+      </details>
 
-                    <i class="fas fa-shopping-bag"></i>
+      <!-- ================================================= -->
+      <!-- DISTRIBUTOR INVENTORY -->
+      <!-- DISTRIBUTOR ONLY -->
+      <!-- ================================================= -->
 
-                    <span>
-                        Orders
-                    </span>
-
-                </a>
-
-
-                <a class="menu-item submenu-item" routerLink="/admin/pending-orders" routerLinkActive="active">
-
-                    <i class="fas fa-clock"></i>
-
-                    <span>
-                        Pending Orders
-                    </span>
-
-                </a>
-
-            </details>
-            <details class="sidebar-group" *ngIf="hasRole('WarehouseManager')">
-
-                <summary class="group-header">
-
-                    <div class="group-left">
-
-                        <i class="fas fa-user-tie"></i>
-
-                        <span>
-                            Distributor Management
-                        </span>
-
-                    </div>
-
-                    <i class="fas fa-chevron-right group-arrow"></i>
-
-                </summary>
-
-
-                <!-- Distributor List -->
-
-                <a class="menu-item submenu-item" routerLink="/admin/warehouse-assigned-distributors"
-                    routerLinkActive="active">
-
-                    <i class="fas fa-users"></i>
-
-                    <span>
-                        Distributors
-                    </span>
-
-                </a>
-
-
-
-                <!-- Stock Transfer -->
-
-
-
-            </details>
-
-            <!-- ================================================= -->
-            <!-- DISTRIBUTOR INVENTORY -->
-            <!-- DISTRIBUTOR ONLY -->
-            <!-- ================================================= -->
-
-            <!-- <details class="sidebar-group" *ngIf="hasRole('Distributor')">
+      <!-- <details class="sidebar-group" *ngIf="hasRole('Distributor')">
 
                 <summary class="group-header">
 
@@ -1491,15 +1286,12 @@
 
             </details> -->
 
+      <!-- ================================================= -->
+      <!-- DISTRIBUTOR COLLECTIONS -->
+      <!-- DISTRIBUTOR ONLY -->
+      <!-- ================================================= -->
 
-
-
-            <!-- ================================================= -->
-            <!-- DISTRIBUTOR COLLECTIONS -->
-            <!-- DISTRIBUTOR ONLY -->
-            <!-- ================================================= -->
-
-            <!-- <details class="sidebar-group" *ngIf="hasRole('Distributor')">
+      <!-- <details class="sidebar-group" *ngIf="hasRole('Distributor')">
 
                 <summary class="group-header">
 
@@ -1540,14 +1332,12 @@
 
             </details> -->
 
+      <!-- ================================================= -->
+      <!-- DISTRIBUTOR DELIVERY -->
+      <!-- DISTRIBUTOR ONLY -->
+      <!-- ================================================= -->
 
-
-            <!-- ================================================= -->
-            <!-- DISTRIBUTOR DELIVERY -->
-            <!-- DISTRIBUTOR ONLY -->
-            <!-- ================================================= -->
-
-            <!-- <details class="sidebar-group" *ngIf="hasRole('Distributor')">
+      <!-- <details class="sidebar-group" *ngIf="hasRole('Distributor')">
 
                 <summary class="group-header">
 
@@ -1578,14 +1368,12 @@
 
             </details> -->
 
+      <!-- ================================================= -->
+      <!-- SETTINGS -->
+      <!-- ALL THREE ROLES -->
+      <!-- ================================================= -->
 
-
-            <!-- ================================================= -->
-            <!-- SETTINGS -->
-            <!-- ALL THREE ROLES -->
-            <!-- ================================================= -->
-
-            <!-- <a class="menu-item" *ngIf="hasRole('Admin', 'WarehouseManager', 'Distributor')"
+      <!-- <a class="menu-item" *ngIf="hasRole('Admin', 'WarehouseManager', 'Distributor')"
                 routerLink="/admin/settings" routerLinkActive="active">
 
                 <i class="fas fa-cog"></i>
@@ -1596,227 +1384,163 @@
 
             </a> -->
 
-            <button type="button" class="glass-logout-btn" (click)="logout()">
-                <span class="logout-icon">
-                    <i class="fas fa-sign-out-alt"></i>
-                </span>
+      <button type="button" class="glass-logout-btn" (click)="logout()">
+        <span class="logout-icon">
+          <i class="fas fa-sign-out-alt"></i>
+        </span>
 
-                <span class="logout-text">
-                    Logout
-                </span>
+        <span class="logout-text"> Logout </span>
 
-                <span class="logout-shine"></span>
-            </button>
-        </nav>
+        <span class="logout-shine"></span>
+      </button>
+    </nav>
+  </aside>
 
+  <!-- ===================================================== -->
+  <!-- MAIN WRAPPER -->
+  <!-- ===================================================== -->
 
-    </aside>
+  <div class="main-wrapper">
+    <!-- ================================================= -->
+    <!-- TOP NAVBAR -->
+    <!-- ================================================= -->
 
+    <header class="top-navbar">
+      <!-- ============================================= -->
+      <!-- LEFT -->
+      <!-- ============================================= -->
 
+      <div class="navbar-left">
+        <!-- Sidebar Toggle -->
 
-    <!-- ===================================================== -->
-    <!-- MAIN WRAPPER -->
-    <!-- ===================================================== -->
+        <button type="button" class="toggle-btn" (click)="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
 
-    <div class="main-wrapper">
+        <!-- Page Heading -->
 
+        <div class="topnav-heading">
+          <h2>Welcome Back</h2>
 
+          <span> Dashboard Overview </span>
+        </div>
+      </div>
 
-        <!-- ================================================= -->
-        <!-- TOP NAVBAR -->
-        <!-- ================================================= -->
+      <!-- ============================================= -->
+      <!-- RIGHT -->
+      <!-- ============================================= -->
 
-        <header class="top-navbar">
+      <div class="navbar-right">
+        <!-- ========================================= -->
+        <!-- ADMIN GUIDANCE -->
+        <!-- ========================================= -->
 
+        <a
+          routerLink="/admin/admin-guidence-file"
+          class="guidance-btn"
+          *ngIf="currentRole === 'Admin'"
+        >
+          <i class="fas fa-book-open"></i>
 
-            <!-- ============================================= -->
-            <!-- LEFT -->
-            <!-- ============================================= -->
+          <span> Admin Guidance </span>
 
-            <div class="navbar-left">
+          <span class="nav-glass-shine"></span>
+        </a>
 
+        <!-- ========================================= -->
+        <!-- ROLE -->
+        <!-- ========================================= -->
 
-                <!-- Sidebar Toggle -->
+        <div class="role-badge">
+          <span class="role-dot"></span>
 
-                <button type="button" class="toggle-btn" (click)="toggleSidebar()">
+          <span>
+            {{ currentRole }}
+          </span>
+        </div>
 
-                    <i class="fas fa-bars"></i>
+        <!-- ========================================= -->
+        <!-- NOTIFICATION -->
+        <!-- ========================================= -->
 
-                </button>
+        <button type="button" class="icon-btn notification-btn">
+          <i class="fas fa-bell"></i>
 
+          <span class="notification-dot"></span>
 
-                <!-- Page Heading -->
+          <span class="nav-glass-shine"></span>
+        </button>
 
-                <div class="topnav-heading">
+        <!-- ========================================= -->
+        <!-- MESSAGE -->
+        <!-- ========================================= -->
 
-                    <h2>
-                        Welcome Back
-                    </h2>
+        <button type="button" class="icon-btn">
+          <i class="fas fa-envelope"></i>
 
-                    <span>
-                        Dashboard Overview
-                    </span>
+          <span class="nav-glass-shine"></span>
+        </button>
 
-                </div>
+        <!-- ========================================= -->
+        <!-- PROFILE -->
+        <!-- ========================================= -->
 
+        <div class="profile-wrapper">
+          <!-- Profile Button -->
+
+          <button
+            type="button"
+            class="profile-btn"
+            (click)="toggleProfileMenu()"
+          >
+            <div class="profile-avatar">
+              <i class="fas fa-user"></i>
             </div>
 
+            <div class="profile-text">
+              <strong>
+                {{ currentRole }}
+              </strong>
 
+              <span> Account </span>
+            </div>
 
-            <!-- ============================================= -->
-            <!-- RIGHT -->
-            <!-- ============================================= -->
+            <i
+              class="fas fa-chevron-down profile-arrow"
+              [class.rotate]="showProfileMenu"
+            ></i>
 
-            <div class="navbar-right">
+            <span class="nav-glass-shine"></span>
+          </button>
 
+          <!-- ===================================== -->
+          <!-- PROFILE DROPDOWN -->
+          <!-- ===================================== -->
 
-                <!-- ========================================= -->
-                <!-- ADMIN GUIDANCE -->
-                <!-- ========================================= -->
+          <div class="profile-dropdown" *ngIf="showProfileMenu">
+            <!-- Profile Header -->
 
-                <a routerLink="/admin/admin-guidence-file" class="guidance-btn" *ngIf="currentRole === 'Admin'">
+            <div class="dropdown-profile-header">
+              <div class="dropdown-avatar">
+                <i class="fas fa-user"></i>
+              </div>
 
-                    <i class="fas fa-book-open"></i>
+              <div>
+                <h4>
+                  {{ currentRole }}
+                </h4>
 
-                    <span>
-                        Admin Guidance
-                    </span>
+                <span> TinSpices Admin Panel </span>
+              </div>
+            </div>
 
-                    <span class="nav-glass-shine"></span>
+            <!-- Divider -->
 
-                </a>
+            <!-- <div class="dropdown-divider"></div> -->
 
+            <!-- Profile -->
 
-
-                <!-- ========================================= -->
-                <!-- ROLE -->
-                <!-- ========================================= -->
-
-                <div class="role-badge">
-
-                    <span class="role-dot"></span>
-
-                    <span>
-                        {{ currentRole }}
-                    </span>
-
-                </div>
-
-
-
-                <!-- ========================================= -->
-                <!-- NOTIFICATION -->
-                <!-- ========================================= -->
-
-                <button type="button" class="icon-btn notification-btn">
-
-                    <i class="fas fa-bell"></i>
-
-                    <span class="notification-dot"></span>
-
-                    <span class="nav-glass-shine"></span>
-
-                </button>
-
-
-
-                <!-- ========================================= -->
-                <!-- MESSAGE -->
-                <!-- ========================================= -->
-
-                <button type="button" class="icon-btn">
-
-                    <i class="fas fa-envelope"></i>
-
-                    <span class="nav-glass-shine"></span>
-
-                </button>
-
-
-
-                <!-- ========================================= -->
-                <!-- PROFILE -->
-                <!-- ========================================= -->
-
-                <div class="profile-wrapper">
-
-
-                    <!-- Profile Button -->
-
-                    <button type="button" class="profile-btn" (click)="toggleProfileMenu()">
-
-                        <div class="profile-avatar">
-
-                            <i class="fas fa-user"></i>
-
-                        </div>
-
-
-                        <div class="profile-text">
-
-                            <strong>
-                                {{ currentRole }}
-                            </strong>
-
-                            <span>
-                                Account
-                            </span>
-
-                        </div>
-
-
-                        <i class="fas fa-chevron-down profile-arrow" [class.rotate]="showProfileMenu"></i>
-
-
-                        <span class="nav-glass-shine"></span>
-
-                    </button>
-
-
-
-                    <!-- ===================================== -->
-                    <!-- PROFILE DROPDOWN -->
-                    <!-- ===================================== -->
-
-                    <div class="profile-dropdown" *ngIf="showProfileMenu">
-
-
-                        <!-- Profile Header -->
-
-                        <div class="dropdown-profile-header">
-
-                            <div class="dropdown-avatar">
-
-                                <i class="fas fa-user"></i>
-
-                            </div>
-
-
-                            <div>
-
-                                <h4>
-                                    {{ currentRole }}
-                                </h4>
-
-                                <span>
-                                    TinSpices Admin Panel
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-
-                        <!-- Divider -->
-
-                        <!-- <div class="dropdown-divider"></div> -->
-
-
-
-                        <!-- Profile -->
-
-                        <!-- <button type="button" class="profile-menu-item">
+            <!-- <button type="button" class="profile-menu-item">
 
                             <span class="profile-menu-icon">
                                 <i class="fas fa-user"></i>
@@ -1830,11 +1554,9 @@
 
                         </button> -->
 
+            <!-- Settings -->
 
-
-                        <!-- Settings -->
-
-                        <!-- <button type="button" class="profile-menu-item" routerLink="/admin/settings">
+            <!-- <button type="button" class="profile-menu-item" routerLink="/admin/settings">
 
                             <span class="profile-menu-icon">
                                 <i class="fas fa-cog"></i>
@@ -1848,56 +1570,34 @@
 
                         </button> -->
 
+            <!-- Divider -->
 
+            <div class="dropdown-divider"></div>
 
-                        <!-- Divider -->
+            <!-- Logout -->
 
-                        <div class="dropdown-divider"></div>
+            <button type="button" class="profile-logout" (click)="logout()">
+              <span class="logout-icon">
+                <i class="fas fa-sign-out-alt"></i>
+              </span>
 
+              <span> Logout </span>
 
+              <span class="logout-shine"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
 
-                        <!-- Logout -->
+    <!-- ================================================= -->
+    <!-- MAIN CONTENT -->
+    <!-- ================================================= -->
 
-                        <button type="button" class="profile-logout" (click)="logout()">
-
-                            <span class="logout-icon">
-                                <i class="fas fa-sign-out-alt"></i>
-                            </span>
-
-                            <span>
-                                Logout
-                            </span>
-
-                            <span class="logout-shine"></span>
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </header>
-
-
-
-        <!-- ================================================= -->
-        <!-- MAIN CONTENT -->
-        <!-- ================================================= -->
-
-        <main class="main-content">
-
-            <div class="router-container">
-
-                <router-outlet></router-outlet>
-
-            </div>
-
-        </main>
-
-
-    </div>
-
-
+    <main class="main-content">
+      <div class="router-container">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
 </div>

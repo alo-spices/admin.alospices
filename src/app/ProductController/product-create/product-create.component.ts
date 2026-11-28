@@ -13,7 +13,7 @@ import { SubsubcategoryService } from 'src/app/Services/subsubcategory.service';
 @Component({
   selector: 'app-product-create',
   templateUrl: './product-create.component.html',
-  styleUrls: ['./product-create.component.css']
+  styleUrls: ['./product-create.component.css'],
 })
 export class ProductCreateComponent implements OnInit {
   productForm!: FormGroup;
@@ -23,7 +23,6 @@ export class ProductCreateComponent implements OnInit {
   categoryList: any[] = [];
 
   rawMaterialList: any[] = [];
-
 
   // ==========================================
   // VARIANT IMAGES
@@ -37,9 +36,7 @@ export class ProductCreateComponent implements OnInit {
 
   variantGalleryPreview: string[][] = [];
 
-
   constructor(
-
     private fb: FormBuilder,
 
     private productService: ProductService,
@@ -51,17 +48,14 @@ export class ProductCreateComponent implements OnInit {
     private rawMaterialService: RawMaterialService,
     private alertService: CommomPopupService,
 
-    private router: Router
-
-  ) { }
-
+    private router: Router,
+  ) {}
 
   // ==========================================
   // INIT
   // ==========================================
 
   ngOnInit(): void {
-
     this.initializeForm();
 
     this.getBrands();
@@ -69,320 +63,163 @@ export class ProductCreateComponent implements OnInit {
     this.getCategories();
 
     this.getRawMaterials();
-
   }
-
 
   // ==========================================
   // INITIALIZE FORM
   // ==========================================
 
   initializeForm(): void {
-
     this.productForm = this.fb.group({
+      productName: ['', Validators.required],
 
-      productName: [
-        '',
-        Validators.required
-      ],
+      productCode: ['', Validators.required],
 
-      productCode: [
-        '',
-        Validators.required
-      ],
+      rawMaterial: ['', Validators.required],
 
-      rawMaterial: [
-        '',
-        Validators.required
-      ],
+      shortDescription: [''],
 
-      shortDescription: [
-        ''
-      ],
+      description: [''],
 
-      description: [
-        ''
-      ],
+      brand: ['', Validators.required],
 
-      brand: [
-        '',
-        Validators.required
-      ],
+      category: ['', Validators.required],
 
-      category: [
-        '',
-        Validators.required
-      ],
+      hsnCode: [''],
 
-      hsnCode: [
-        ''
-      ],
+      gstPercentage: [5],
 
-      gstPercentage: [
-        5
-      ],
+      productType: ['Regular'],
 
-      productType: [
-        'Regular'
-      ],
+      displayOrder: [0],
 
-      displayOrder: [
-        0
-      ],
+      featuredProduct: [false],
 
-      featuredProduct: [
-        false
-      ],
-
-      variants: this.fb.array([
-
-        this.createVariant()
-
-      ])
-
+      variants: this.fb.array([this.createVariant()]),
     });
-
 
     // Initialize first variant image arrays
 
-    this.variantImages = [
-      null
-    ];
+    this.variantImages = [null];
 
-    this.variantGallery = [
-      []
-    ];
+    this.variantGallery = [[]];
 
-    this.variantImagePreview = [
-      ''
-    ];
+    this.variantImagePreview = [''];
 
-    this.variantGalleryPreview = [
-      []
-    ];
-
+    this.variantGalleryPreview = [[]];
   }
-
 
   // ==========================================
   // CREATE VARIANT
   // ==========================================
 
   createVariant(): FormGroup {
-
     return this.fb.group({
-
-      packSize: [
-        '',
-        Validators.required
-      ],
+      packSize: ['', Validators.required],
       stock: [0],
-      skuCode: [
-        '',
-        Validators.required
-      ],
+      skuCode: ['', Validators.required],
 
-     mrp: [null, [Validators.required, Validators.min(0)]],
+      mrp: [null, [Validators.required, Validators.min(0)]],
       weightInGrams: [5],
-      gstPercentage: [
-        5
-      ],
+      gstPercentage: [5],
 
-      status: [
-        'Active'
-      ]
-
+      status: ['Active'],
     });
-
   }
-
 
   // ==========================================
   // VARIANT GETTER
   // ==========================================
 
   get variants(): FormArray {
-
-    return this.productForm.get(
-      'variants'
-    ) as FormArray;
-
+    return this.productForm.get('variants') as FormArray;
   }
-
 
   // ==========================================
   // GET BRANDS
   // ==========================================
 
   getBrands(): void {
+    this.brandService.getAllBrands().subscribe({
+      next: (res: any) => {
+        this.brandList = res?.data || [];
+      },
 
-    this.brandService
-      .getAllBrands()
-      .subscribe({
-
-        next: (res: any) => {
-
-          this.brandList =
-            res?.data || [];
-
-        },
-
-        error: (err) => {
-
-          console.error(
-            'Get Brands Error:',
-            err
-          );
-
-        }
-
-      });
-
+      error: (err) => {
+        console.error('Get Brands Error:', err);
+      },
+    });
   }
-
 
   // ==========================================
   // GET CATEGORIES
   // ==========================================
 
   getCategories(): void {
+    this.categoryService.getAllCategories().subscribe({
+      next: (res: any) => {
+        this.categoryList = res?.data || [];
+      },
 
-    this.categoryService
-      .getAllCategories()
-      .subscribe({
-
-        next: (res: any) => {
-
-          this.categoryList =
-            res?.data || [];
-
-        },
-
-        error: (err) => {
-
-          console.error(
-            'Get Categories Error:',
-            err
-          );
-
-        }
-
-      });
-
+      error: (err) => {
+        console.error('Get Categories Error:', err);
+      },
+    });
   }
-
 
   // ==========================================
   // GET RAW MATERIALS
   // ==========================================
 
   getRawMaterials(): void {
-
-    this.rawMaterialService
-      .getAllRawMaterials()
-      .subscribe({
-
-        next: (res: any) => {
-
-          if (res?.success) {
-
-            this.rawMaterialList =
-              res.data || [];
-
-          }
-
-        },
-
-        error: (err) => {
-
-          console.error(
-            'Get Raw Materials Error:',
-            err
-          );
-
+    this.rawMaterialService.getAllRawMaterials().subscribe({
+      next: (res: any) => {
+        if (res?.success) {
+          this.rawMaterialList = res.data || [];
         }
+      },
 
-      });
-
+      error: (err) => {
+        console.error('Get Raw Materials Error:', err);
+      },
+    });
   }
-
 
   // ==========================================
   // ADD VARIANT
   // ==========================================
 
   addVariant(): void {
+    this.variants.push(this.createVariant());
 
-    this.variants.push(
-      this.createVariant()
-    );
+    this.variantImages.push(null);
 
+    this.variantGallery.push([]);
 
-    this.variantImages.push(
-      null
-    );
+    this.variantImagePreview.push('');
 
-
-    this.variantGallery.push(
-      []
-    );
-
-
-    this.variantImagePreview.push(
-      ''
-    );
-
-
-    this.variantGalleryPreview.push(
-      []
-    );
-
+    this.variantGalleryPreview.push([]);
   }
-
 
   // ==========================================
   // REMOVE VARIANT
   // ==========================================
 
   removeVariant(index: number): void {
-
     if (this.variants.length <= 1) {
-
       return;
-
     }
 
+    this.variants.removeAt(index);
 
-    this.variants.removeAt(
-      index
-    );
+    this.variantImages.splice(index, 1);
 
+    this.variantGallery.splice(index, 1);
 
-    this.variantImages.splice(
-      index,
-      1
-    );
+    this.variantImagePreview.splice(index, 1);
 
-
-    this.variantGallery.splice(
-      index,
-      1
-    );
-
-
-    this.variantImagePreview.splice(
-      index,
-      1
-    );
-
-
-    this.variantGalleryPreview.splice(
-      index,
-      1
-    );
-
+    this.variantGalleryPreview.splice(index, 1);
   }
-
 
   // ==========================================
   // VARIANT MAIN IMAGE
@@ -396,41 +233,30 @@ export class ProductCreateComponent implements OnInit {
   // VARIANT MAIN IMAGE
   // ==========================================
 
-  onVariantImage(
-    event: any,
-    index: number
-  ): void {
-
-    const file =
-      event?.target?.files?.[0];
+  onVariantImage(event: any, index: number): void {
+    const file = event?.target?.files?.[0];
 
     if (!file) {
       return;
     }
-
 
     // ========================================
     // IMAGE VALIDATION
     // ========================================
 
     if (!file.type.startsWith('image/')) {
-
-      this.alertService.error(
-        'Please select a valid image file'
-      );
+      this.alertService.error('Please select a valid image file');
 
       event.target.value = '';
 
       return;
     }
 
-
     // ========================================
     // STORE FILE
     // ========================================
 
     this.variantImages[index] = file;
-
 
     // ========================================
     // PREVIEW
@@ -439,17 +265,12 @@ export class ProductCreateComponent implements OnInit {
     const reader = new FileReader();
 
     reader.onload = () => {
-
-      this.variantImagePreview[index] =
-        reader.result as string;
-
+      this.variantImagePreview[index] = reader.result as string;
     };
 
     reader.readAsDataURL(file);
-
   }
 
-
   // ==========================================
   // VARIANT GALLERY
   // ==========================================
@@ -458,18 +279,12 @@ export class ProductCreateComponent implements OnInit {
   // VARIANT GALLERY
   // ==========================================
 
-  onVariantGallery(
-    event: any,
-    index: number
-  ): void {
-
-    const files =
-      event?.target?.files;
+  onVariantGallery(event: any, index: number): void {
+    const files = event?.target?.files;
 
     if (!files || !files.length) {
       return;
     }
-
 
     // ========================================
     // RESET PREVIOUS FILES
@@ -479,33 +294,22 @@ export class ProductCreateComponent implements OnInit {
 
     this.variantGalleryPreview[index] = [];
 
-
     // ========================================
     // PROCESS FILES
     // ========================================
 
-    for (
-      let i = 0;
-      i < files.length;
-      i++
-    ) {
-
+    for (let i = 0; i < files.length; i++) {
       const file: File = files[i];
-
 
       // ======================================
       // IMAGE VALIDATION
       // ======================================
 
       if (!file.type.startsWith('image/')) {
-
-        this.alertService.error(
-          `${file.name} is not a valid image`
-        );
+        this.alertService.error(`${file.name} is not a valid image`);
 
         continue;
       }
-
 
       // ======================================
       // STORE FILE
@@ -513,68 +317,46 @@ export class ProductCreateComponent implements OnInit {
 
       this.variantGallery[index].push(file);
 
-
       // ======================================
       // PREVIEW
       // ======================================
 
       const reader = new FileReader();
 
-
       reader.onload = () => {
-
-        this.variantGalleryPreview[index].push(
-          reader.result as string
-        );
-
+        this.variantGalleryPreview[index].push(reader.result as string);
       };
 
-
       reader.readAsDataURL(file);
-
     }
-
   }
-
-
 
   // ==========================================
   // CREATE PRODUCT
   // ==========================================
 
   createProduct(): void {
-
     // ========================================
     // FORM VALIDATION
     // ========================================
 
     if (this.productForm.invalid) {
-
       this.productForm.markAllAsTouched();
 
-      this.alertService.error(
-        'Please fill all required fields'
-      );
+      this.alertService.error('Please fill all required fields');
 
       return;
-
     }
-
 
     // ========================================
     // VARIANT VALIDATION
     // ========================================
 
     if (!this.variants.length) {
-
-      this.alertService.error(
-        'At least one variant is required'
-      );
+      this.alertService.error('At least one variant is required');
 
       return;
-
     }
-
 
     // ========================================
     // FORMDATA
@@ -582,102 +364,56 @@ export class ProductCreateComponent implements OnInit {
 
     const formData = new FormData();
 
-
     // ========================================
     // PRODUCT DETAILS
     // ========================================
 
-    formData.append(
-      'productName',
-      this.productForm.value.productName || ''
-    );
+    formData.append('productName', this.productForm.value.productName || '');
 
+    formData.append('productCode', this.productForm.value.productCode || '');
 
-    formData.append(
-      'productCode',
-      this.productForm.value.productCode || ''
-    );
-
-
-    formData.append(
-      'rawMaterial',
-      this.productForm.value.rawMaterial || ''
-    );
-
+    formData.append('rawMaterial', this.productForm.value.rawMaterial || '');
 
     formData.append(
       'shortDescription',
-      this.productForm.value.shortDescription || ''
+      this.productForm.value.shortDescription || '',
     );
 
+    formData.append('description', this.productForm.value.description || '');
 
-    formData.append(
-      'description',
-      this.productForm.value.description || ''
-    );
+    formData.append('brand', this.productForm.value.brand || '');
 
+    formData.append('category', this.productForm.value.category || '');
 
-    formData.append(
-      'brand',
-      this.productForm.value.brand || ''
-    );
-
-
-    formData.append(
-      'category',
-      this.productForm.value.category || ''
-    );
-
-
-    formData.append(
-      'hsnCode',
-      this.productForm.value.hsnCode || ''
-    );
-
+    formData.append('hsnCode', this.productForm.value.hsnCode || '');
 
     formData.append(
       'gstPercentage',
-      String(
-        this.productForm.value.gstPercentage ?? 0
-      )
+      String(this.productForm.value.gstPercentage ?? 0),
     );
-
 
     formData.append(
       'productType',
-      this.productForm.value.productType || 'Regular'
+      this.productForm.value.productType || 'Regular',
     );
-
 
     formData.append(
       'displayOrder',
-      String(
-        this.productForm.value.displayOrder ?? 0
-      )
+      String(this.productForm.value.displayOrder ?? 0),
     );
-
 
     formData.append(
       'featuredProduct',
-      String(
-        this.productForm.value.featuredProduct ?? false
-      )
+      String(this.productForm.value.featuredProduct ?? false),
     );
-
 
     // ========================================
     // VARIANTS
     // ========================================
 
-    const variants =
-      this.variants.value;
+    const variants = this.variants.value;
 
-
-    formData.append(
-      'variants',
-      JSON.stringify(variants)
-    );
-
+    formData.append('variants', JSON.stringify(variants));
 
     // ========================================
     // MAIN IMAGE
@@ -688,19 +424,13 @@ export class ProductCreateComponent implements OnInit {
     // Since current UI has image inside variant,
     // first variant image is used as product image.
 
-    if (
-      this.variantImages.length > 0 &&
-      this.variantImages[0]
-    ) {
-
+    if (this.variantImages.length > 0 && this.variantImages[0]) {
       formData.append(
         'image',
         this.variantImages[0] as File,
-        (this.variantImages[0] as File).name
+        (this.variantImages[0] as File).name,
       );
-
     }
-
 
     // ========================================
     // GALLERY
@@ -711,177 +441,110 @@ export class ProductCreateComponent implements OnInit {
     // First variant gallery files are appended
     // using the same "gallery" field name.
 
-    if (
-      this.variantGallery.length > 0 &&
-      this.variantGallery[0]?.length > 0
-    ) {
-
-      this.variantGallery[0].forEach(
-        (file: File) => {
-
-          formData.append(
-            'gallery',
-            file,
-            file.name
-          );
-
-        }
-      );
-
+    if (this.variantGallery.length > 0 && this.variantGallery[0]?.length > 0) {
+      this.variantGallery[0].forEach((file: File) => {
+        formData.append('gallery', file, file.name);
+      });
     }
-
 
     // ========================================
     // DEBUG
     // ========================================
 
-    console.log(
-      '========== PRODUCT FORMDATA =========='
-    );
+    console.log('========== PRODUCT FORMDATA ==========');
 
-
-    formData.forEach(
-      (value, key) => {
-
-        if (value instanceof File) {
-
-          console.log(
-            key,
-            'FILE =>',
-            value.name,
-            value.type,
-            value.size
-          );
-
-        }
-        else {
-
-          console.log(
-            key,
-            value
-          );
-
-        }
-
+    formData.forEach((value, key) => {
+      if (value instanceof File) {
+        console.log(key, 'FILE =>', value.name, value.type, value.size);
+      } else {
+        console.log(key, value);
       }
-    );
-
+    });
 
     // ========================================
     // API CALL
     // ========================================
 
-    this.productService
-      .createProduct(formData)
-      .subscribe({
+    this.productService.createProduct(formData).subscribe({
+      // ====================================
+      // SUCCESS
+      // ====================================
 
-        // ====================================
-        // SUCCESS
-        // ====================================
+      next: (res: any) => {
+        console.log('CREATE PRODUCT RESPONSE:', res);
 
-        next: (res: any) => {
+        this.alertService.success(
+          res?.message || 'Product Created Successfully',
+        );
 
-          console.log(
-            'CREATE PRODUCT RESPONSE:',
-            res
-          );
+        // ==================================
+        // RESET FORM
+        // ==================================
 
+        this.productForm.reset({
+          productName: '',
 
-          this.alertService.success(
-            res?.message ||
-            'Product Created Successfully'
-          );
+          productCode: '',
 
+          rawMaterial: '',
 
-          // ==================================
-          // RESET FORM
-          // ==================================
+          shortDescription: '',
 
-          this.productForm.reset({
+          description: '',
 
-            productName: '',
+          brand: '',
 
-            productCode: '',
+          category: '',
 
-            rawMaterial: '',
+          hsnCode: '',
 
-            shortDescription: '',
+          gstPercentage: 5,
 
-            description: '',
+          productType: 'Regular',
 
-            brand: '',
+          displayOrder: 0,
 
-            category: '',
+          featuredProduct: false,
+        });
 
-            hsnCode: '',
+        // ==================================
+        // RESET VARIANTS
+        // ==================================
 
-            gstPercentage: 5,
+        this.variants.clear();
 
-            productType: 'Regular',
+        this.variantImages = [];
 
-            displayOrder: 0,
+        this.variantGallery = [];
 
-            featuredProduct: false
+        this.variantImagePreview = [];
 
-          });
+        this.variantGalleryPreview = [];
 
+        // ==================================
+        // ADD FIRST VARIANT
+        // ==================================
 
-          // ==================================
-          // RESET VARIANTS
-          // ==================================
+        this.addVariant();
 
-          this.variants.clear();
+        // ==================================
+        // NAVIGATE
+        // ==================================
 
+        this.router.navigate(['/admin/product']);
+      },
 
-          this.variantImages = [];
+      // ====================================
+      // ERROR
+      // ====================================
 
-          this.variantGallery = [];
+      error: (err: any) => {
+        console.error('CREATE PRODUCT ERROR:', err);
 
-          this.variantImagePreview = [];
-
-          this.variantGalleryPreview = [];
-
-
-          // ==================================
-          // ADD FIRST VARIANT
-          // ==================================
-
-          this.addVariant();
-
-
-          // ==================================
-          // NAVIGATE
-          // ==================================
-
-          this.router.navigate([
-            '/admin/product'
-          ]);
-
-        },
-
-
-        // ====================================
-        // ERROR
-        // ====================================
-
-        error: (err: any) => {
-
-          console.error(
-            'CREATE PRODUCT ERROR:',
-            err
-          );
-
-
-          this.alertService.error(
-
-            err?.error?.message ||
-            'Failed to create product'
-
-          );
-
-        }
-
-      });
-
+        this.alertService.error(
+          err?.error?.message || 'Failed to create product',
+        );
+      },
+    });
   }
 }

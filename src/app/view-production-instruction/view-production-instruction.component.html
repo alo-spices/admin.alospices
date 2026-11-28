@@ -1,0 +1,373 @@
+<div class="view-instruction-page">
+  <!-- LOADING -->
+  <div class="loading-container" *ngIf="isLoading">
+    <div class="spinner-border text-primary"></div>
+    <p>Loading Production Instruction...</p>
+  </div>
+
+  <!-- NO DATA -->
+  <div class="empty-container" *ngIf="!isLoading && !instruction">
+    <i class="fas fa-exclamation-circle"></i>
+    <h5>Production Instruction Not Found</h5>
+    <p>Unable to load production instruction details.</p>
+
+    <button class="btn btn-primary" (click)="goBack()">
+      <i class="fas fa-arrow-left"></i> Back
+    </button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div *ngIf="!isLoading && instruction">
+    <!-- HEADER -->
+    <div class="page-header">
+      <div>
+        <div class="breadcrumb-text">
+          Admin / Production / Production Instructions / View
+        </div>
+
+        <h3>
+          <i class="fas fa-clipboard-list"></i>
+          Production Instruction Details
+        </h3>
+
+        <p>View complete production instruction information</p>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-light back-btn" (click)="goBack()">
+          <i class="fas fa-arrow-left"></i>
+          Back
+        </button>
+      </div>
+    </div>
+
+    <!-- INSTRUCTION DETAILS -->
+    <div class="details-card">
+      <div class="section-heading">
+        <div class="section-icon">
+          <i class="fas fa-file-alt"></i>
+        </div>
+
+        <div>
+          <h5>Instruction Information</h5>
+          <span>Basic production instruction details</span>
+        </div>
+
+        <span
+          class="status-badge"
+          [ngClass]="getStatusClass(instruction.status)"
+        >
+          {{ instruction.status }}
+        </span>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <label>Instruction Number</label>
+          <strong>{{ instruction.instructionNo || "-" }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Instruction Date</label>
+          <strong>{{ formatDate(instruction.instructionDate) }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Created Date</label>
+          <strong>{{ formatDate(instruction.createdAt) }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Last Updated</label>
+          <strong>{{ formatDate(instruction.updatedAt) }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Warehouse Code</label>
+          <strong>{{ instruction.warehouse?.warehouseCode || "-" }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Warehouse Name</label>
+          <strong>{{ instruction.warehouse?.warehouseName || "-" }}</strong>
+        </div>
+
+        <div class="detail-item full-width">
+          <label>Remarks</label>
+          <strong>{{ instruction.remarks || "No remarks" }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTION SUMMARY -->
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-icon blue">
+          <i class="fas fa-boxes"></i>
+        </div>
+
+        <div>
+          <label>Total Items</label>
+          <h4>{{ instruction.items?.length || 0 }}</h4>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon green">
+          <i class="fas fa-box"></i>
+        </div>
+
+        <div>
+          <label>Total Target Packs</label>
+          <h4>
+            {{ instruction.items?.length ? getTotalTargetPacks() : 0 }}
+          </h4>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon orange">
+          <i class="fas fa-weight-hanging"></i>
+        </div>
+
+        <div>
+          <label>Total Target Weight</label>
+          <h4>{{ instruction.totalTargetWeightKg || 0 }} KG</h4>
+        </div>
+      </div>
+    </div>
+
+    <!-- ITEMS SECTION -->
+    <div class="details-card items-section">
+      <div class="section-heading">
+        <div class="section-icon">
+          <i class="fas fa-box-open"></i>
+        </div>
+
+        <div>
+          <h5>Production Items</h5>
+          <span>Product, raw material and batch information</span>
+        </div>
+
+        <span class="item-count">
+          {{ instruction.items?.length || 0 }} Items
+        </span>
+      </div>
+
+      <div
+        class="item-card"
+        *ngFor="let item of instruction.items; let i = index"
+      >
+        <!-- ITEM HEADER -->
+        <div class="item-header">
+          <div class="item-title">
+            <span class="item-number">{{ i + 1 }}</span>
+
+            <div>
+              <h6>
+                {{
+                  item.product?.productName ||
+                    item.variantName ||
+                    "Production Item"
+                }}
+              </h6>
+              <small> SKU: {{ item.skuCode || "-" }} </small>
+            </div>
+          </div>
+
+          <span class="pack-badge">
+            {{ item.packSize || "-" }}
+          </span>
+        </div>
+
+        <!-- PRODUCT DETAILS -->
+        <div class="product-details">
+          <div class="product-image">
+            <img
+              *ngIf="getVariantImage(item)"
+              [src]="getVariantImage(item)"
+              alt="Product Image"
+            />
+
+            <div class="no-image" *ngIf="!getVariantImage(item)">
+              <i class="fas fa-box"></i>
+            </div>
+          </div>
+
+          <div class="product-info-grid">
+            <div class="detail-item">
+              <label>Product Name</label>
+              <strong>{{ item.product?.productName || "-" }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Product Code</label>
+              <strong>{{ item.product?.productCode || "-" }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Variant Name</label>
+              <strong>{{ item.variantName || "-" }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Variant ID</label>
+              <strong class="id-text">{{ item.variantId || "-" }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>SKU Code</label>
+              <strong>{{ item.skuCode || "-" }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Pack Size</label>
+              <strong>{{ item.packSize || "-" }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Weight Per Pack</label>
+              <strong>{{ item.weightInGrams }} Grams</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Target Packs</label>
+              <strong>{{ item.targetPacks }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- RAW MATERIAL DETAILS -->
+        <div class="sub-section">
+          <h6>
+            <i class="fas fa-layer-group"></i>
+            Raw Material Details
+          </h6>
+
+          <div class="details-grid">
+            <div class="detail-item">
+              <label>Raw Material Name</label>
+              <strong>{{ item.rawMaterial?.rawMaterialName || "-" }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Raw Material Code</label>
+              <strong>{{ item.rawMaterial?.rawMaterialCode || "-" }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Unit</label>
+              <strong>{{ item.rawMaterial?.unit || "-" }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Batch Number</label>
+              <strong>{{ item.batchNo || "-" }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- STOCK RECEIVE DETAILS -->
+        <div class="sub-section">
+          <h6>
+            <i class="fas fa-truck-loading"></i>
+            Stock Receive Details
+          </h6>
+
+          <div class="details-grid">
+            <div class="detail-item">
+              <label>Receive Number</label>
+              <strong>{{ item.stockReceive?.receiveNo || "-" }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Invoice Number</label>
+              <strong>{{ item.stockReceive?.invoiceNo || "-" }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Invoice Date</label>
+              <strong>{{ formatDate(item.stockReceive?.invoiceDate) }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Received Date</label>
+              <strong>{{ formatDate(item.stockReceive?.receivedDate) }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM CALCULATION -->
+        <div class="calculation-section">
+          <div>
+            <label>Weight Per Pack</label>
+            <strong>{{ item.weightInGrams }} G</strong>
+          </div>
+
+          <i class="fas fa-times"></i>
+
+          <div>
+            <label>Target Packs</label>
+            <strong>{{ item.targetPacks }}</strong>
+          </div>
+
+          <i class="fas fa-equals"></i>
+
+          <div class="calculated-weight">
+            <label>Required Raw Material</label>
+            <strong>{{ item.targetWeightKg }} KG</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOTAL -->
+      <div class="total-section">
+        <div>
+          <span>Total Target Weight</span>
+          <h4>{{ instruction.totalTargetWeightKg || 0 }} KG</h4>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTION DETAILS -->
+    <div class="details-card" *ngIf="instruction.production">
+      <div class="section-heading">
+        <div class="section-icon">
+          <i class="fas fa-industry"></i>
+        </div>
+
+        <div>
+          <h5>Production Details</h5>
+          <span>Linked production information</span>
+        </div>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <label>Production Number</label>
+          <strong>{{ instruction.production.productionNo || "-" }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Production Date</label>
+          <strong>{{
+            formatDate(instruction.production.productionDate)
+          }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Production Status</label>
+          <strong>{{ instruction.production.status || "-" }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-actions">
+      <button class="btn btn-light" (click)="goBack()">
+        <i class="fas fa-arrow-left"></i>
+        Back to List
+      </button>
+    </div>
+  </div>
+</div>

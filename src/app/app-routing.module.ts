@@ -110,19 +110,20 @@ import { DistributorOutstandingsComponent } from './distributor/distributor-outs
 import { WarehouseCompleteProductionListComponent } from './warehouse-complete-production-list/warehouse-complete-production-list.component';
 import { PendingOrdersComponent } from './pending-orders/pending-orders.component';
 import { WarehouseAssingedDistributoresListComponent } from './warehouse-assinged-distributores-list/warehouse-assinged-distributores-list.component';
-
+import { ViewProductionInstructionComponent } from './view-production-instruction/view-production-instruction.component';
+import { StockistsListComponent } from './stockist/stockists-list/stockists-list.component';
+import { StockistAssignedEmployeesComponent } from './stockist/stockist-assigned-employees/stockist-assigned-employees.component';
+import { StockReciveUpdateComponent } from './Stock-Receive/stock-recive-update/stock-recive-update.component';
 
 const routes: Routes = [
-
   // =========================================================
   // LOGIN
   // =========================================================
 
   {
     path: '',
-    component: LoginComponent
+    component: LoginComponent,
   },
-
 
   // =========================================================
   // ADMIN DASHBOARD LAYOUT
@@ -141,16 +142,10 @@ const routes: Routes = [
     canActivate: [AuthGuard],
 
     data: {
-      roles: [
-        'Admin',
-        'SubAdmin',
-        'WarehouseManager',
-        'Distributor'
-      ]
+      roles: ['Admin', 'SubAdmin', 'WarehouseManager', 'Distributor'],
     },
 
     children: [
-
       // =======================================================
       // DASHBOARD
       // =======================================================
@@ -161,13 +156,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin',
-            'WarehouseManager',
-            'Distributor'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin', 'WarehouseManager', 'Distributor'],
+        },
       },
 
       // ADMIN DASHBOARD
@@ -176,8 +166,8 @@ const routes: Routes = [
         component: HomeComponent,
         canActivate: [AuthGuard],
         data: {
-          roles: ['Admin']
-        }
+          roles: ['Admin'],
+        },
       },
 
       // SUB ADMIN DASHBOARD
@@ -186,8 +176,8 @@ const routes: Routes = [
         component: SubadminDashboardComponent,
         canActivate: [AuthGuard],
         data: {
-          roles: ['SubAdmin']
-        }
+          roles: ['SubAdmin'],
+        },
       },
 
       // WAREHOUSE DASHBOARD
@@ -196,8 +186,8 @@ const routes: Routes = [
         component: WarehouseDashboardComponent,
         canActivate: [AuthGuard],
         data: {
-          roles: ['WarehouseManager']
-        }
+          roles: ['WarehouseManager'],
+        },
       },
 
       // DISTRIBUTOR DASHBOARD
@@ -206,9 +196,8 @@ const routes: Routes = [
         component: DistributorDashboardComponent,
         canActivate: [AuthGuard],
         data: {
-          roles: ['Distributor']
-        }
-
+          roles: ['Distributor'],
+        },
       },
 
       // =======================================================
@@ -222,13 +211,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // BRAND
@@ -236,14 +221,49 @@ const routes: Routes = [
       // =======================================================
 
       {
+        path: 'stockist-list',
+        component: StockistsListComponent,
+        canActivate: [AuthGuard],
+
+        data: {
+          roles: ['Admin'],
+        },
+      },
+      {
+        path: 'stockist-assigned-employees',
+        component: StockistAssignedEmployeesComponent,
+        canActivate: [AuthGuard],
+
+        data: {
+          roles: ['Admin'],
+        },
+      },
+      {
+        path: 'update-stock-receive/:id',
+        component: StockReciveUpdateComponent,
+        canActivate: [AuthGuard],
+
+        data: {
+          roles: ['Admin', 'SubAdmin'],
+        },
+      },
+      {
         path: 'brand-list',
         component: BrandListComponent,
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin']
-        }
+          roles: ['Admin'],
+        },
+      },
+      {
+        path: 'view-production-instruction/:id',
+        component: ViewProductionInstructionComponent,
+        canActivate: [AuthGuard],
+
+        data: {
+          roles: ['Admin'],
+        },
       },
       {
         path: 'add-brand',
@@ -251,9 +271,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin']
-        }
+          roles: ['Admin'],
+        },
       },
       {
         path: 'update-brand/:id',
@@ -261,11 +280,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin']
-        }
+          roles: ['Admin'],
+        },
       },
-
 
       // =======================================================
       // CATEGORY
@@ -277,11 +294,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -290,11 +304,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -303,13 +314,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // SUB CATEGORY
@@ -321,11 +328,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -334,11 +338,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -347,11 +348,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
       // =======================================================
       // Stock Transfer Routes
@@ -363,10 +361,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
       {
         path: 'delivery-boy-beat-plan-list',
@@ -374,10 +370,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
 
       {
@@ -386,10 +380,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
       {
         path: 'delivery-boy-beat-plan',
@@ -397,10 +389,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
       {
         path: 'delivery-list',
@@ -408,10 +398,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin', 'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'WarehouseManager'],
+        },
       },
       {
         path: 'create-delivery',
@@ -419,10 +407,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
       {
         path: 'update-delivery/:id',
@@ -430,10 +416,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
       {
         path: 'all-stock-transfer',
@@ -441,10 +425,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
 
       {
@@ -453,10 +435,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
       {
         path: 'distributores-stock-list',
@@ -464,9 +444,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin']
-        }
+          roles: ['Admin'],
+        },
       },
       // =======================================================
       // PRODUCT
@@ -478,11 +457,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -491,11 +467,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -504,13 +477,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // ADDRESS
@@ -522,13 +491,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // BANNERS
@@ -540,11 +505,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -553,11 +515,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -566,13 +525,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // ORDERS
@@ -586,13 +541,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin',
-            'Distributor',
-            'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin', 'Distributor', 'WarehouseManager'],
+        },
       },
       {
         path: 'pending-orders',
@@ -600,13 +550,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin',
-            'Distributor',
-            'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin', 'Distributor', 'WarehouseManager'],
+        },
       },
 
       // =======================================================
@@ -618,10 +563,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin']
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
       {
         path: 'collection-view-details',
@@ -629,10 +572,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin']
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
       {
         path: 'outstandings',
@@ -640,10 +581,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin']
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
       {
         path: 'outstanding-view-details',
@@ -651,17 +590,14 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin']
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // PRODUCTION - ADMIN
       //
-      // Admin  
+      // Admin
       // =======================================================
 
       {
@@ -670,15 +606,13 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
       // =======================================================
       // PRODUCTION - ADMIN
       //
-      // Admin  
+      // Admin
       // =======================================================
 
       {
@@ -687,10 +621,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
       {
         path: 'employees-list',
@@ -698,10 +630,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
       // =======================================================
       // PRODUCTION - ADMIN
@@ -715,11 +645,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -728,11 +655,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -741,13 +665,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // STOCK RECEIVE
@@ -761,11 +681,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -774,13 +691,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // SUPPLIER
@@ -794,11 +707,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -807,11 +717,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -820,13 +727,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // RAW MATERIAL MASTER
@@ -840,11 +743,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -853,11 +753,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -866,13 +763,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // AREAS
@@ -886,11 +779,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -899,11 +789,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -912,11 +799,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -925,13 +809,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // ROUTES
@@ -945,11 +825,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -958,11 +835,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -971,11 +845,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -984,13 +855,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // BEAT PLANS
@@ -1004,11 +871,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -1017,11 +881,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -1030,13 +891,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // PARTIES / SHOPS
@@ -1050,11 +907,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -1063,13 +917,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // PRODUCTION INSTRUCTIONS
@@ -1083,11 +933,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -1096,11 +943,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -1109,13 +953,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // PRODUCTION MONITORING
@@ -1129,12 +969,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin',
-            'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin', 'WarehouseManager'],
+        },
       },
 
       {
@@ -1143,14 +979,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin',
-            'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin', 'WarehouseManager'],
+        },
       },
-
 
       // =======================================================
       // CURRENT RAW MATERIAL STOCK
@@ -1164,13 +995,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'WarehouseManager'],
+        },
       },
-
 
       // =======================================================
       // ADMIN FINISHED GOODS STOCK
@@ -1184,11 +1011,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -1197,13 +1021,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // WAREHOUSE PRODUCTION
@@ -1217,11 +1037,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'WarehouseManager'],
+        },
       },
 
       {
@@ -1230,11 +1047,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'WarehouseManager'],
+        },
       },
       {
         path: 'warehouse-production-complete-list',
@@ -1242,11 +1056,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'WarehouseManager'],
+        },
       },
 
       {
@@ -1255,11 +1066,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'WarehouseManager'],
+        },
       },
 
       {
@@ -1268,13 +1076,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'WarehouseManager'],
+        },
       },
-
 
       // =======================================================
       // WAREHOUSE RAW MATERIAL STOCK
@@ -1288,11 +1092,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'WarehouseManager'],
+        },
       },
 
       {
@@ -1301,13 +1102,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'WarehouseManager'],
+        },
       },
-
 
       // =======================================================
       // WAREHOUSE FINISHED GOODS STOCK
@@ -1321,11 +1118,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'WarehouseManager'],
+        },
       },
 
       {
@@ -1334,13 +1128,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'WarehouseManager'],
+        },
       },
-
 
       // =======================================================
       // EMPLOYEES
@@ -1354,11 +1144,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -1367,11 +1154,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
       {
         path: 'add-warehouse-logins',
@@ -1379,10 +1163,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
       {
         path: 'warehouse-logins-list',
@@ -1390,10 +1172,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
 
       {
@@ -1402,11 +1182,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -1415,11 +1192,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -1428,11 +1202,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -1441,13 +1212,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin',
-            'Distributor'
-
-          ]
-        }
+          roles: ['Admin', 'SubAdmin', 'Distributor'],
+        },
       },
       {
         path: 'employee-assignment',
@@ -1455,10 +1221,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
 
       {
@@ -1467,12 +1231,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin',
-            'Distributor'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin', 'Distributor'],
+        },
       },
 
       {
@@ -1481,12 +1241,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin',
-            'Distributor'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin', 'Distributor'],
+        },
       },
 
       {
@@ -1495,14 +1251,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin',
-            'Distributor'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin', 'Distributor'],
+        },
       },
-
 
       // =======================================================
       // DISTRIBUTOR MANAGEMENT
@@ -1516,12 +1267,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin',
-            'WarehouseManager'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin', 'WarehouseManager'],
+        },
       },
       {
         path: 'warehouse-assigned-distributors',
@@ -1529,11 +1276,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-
-            'WarehouseManager'
-          ]
-        }
+          roles: ['WarehouseManager'],
+        },
       },
 
       {
@@ -1542,11 +1286,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -1555,11 +1296,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -1568,11 +1306,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
 
       {
@@ -1581,13 +1316,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin',
-            'SubAdmin'
-          ]
-        }
+          roles: ['Admin', 'SubAdmin'],
+        },
       },
-
 
       // =======================================================
       // WAREHOUSE MASTER
@@ -1601,10 +1332,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
 
       {
@@ -1613,10 +1342,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
 
       {
@@ -1625,10 +1352,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Admin'
-          ]
-        }
+          roles: ['Admin'],
+        },
       },
       // Distributor Role Paths
       {
@@ -1637,10 +1362,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Distributor'
-          ]
-        }
+          roles: ['Distributor'],
+        },
       },
       {
         path: 'distributor-my-stock',
@@ -1648,10 +1371,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Distributor'
-          ]
-        }
+          roles: ['Distributor'],
+        },
       },
       {
         path: 'distributor-stock-history',
@@ -1659,10 +1380,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Distributor'
-          ]
-        }
+          roles: ['Distributor'],
+        },
       },
       {
         path: 'distributor-my-employees',
@@ -1670,10 +1389,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Distributor'
-          ]
-        }
+          roles: ['Distributor'],
+        },
       },
       {
         path: 'distributor-orders',
@@ -1681,10 +1398,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Distributor'
-          ]
-        }
+          roles: ['Distributor'],
+        },
       },
       {
         path: 'distributor-deliveries-list',
@@ -1692,10 +1407,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Distributor'
-          ]
-        }
+          roles: ['Distributor'],
+        },
       },
 
       {
@@ -1704,10 +1417,8 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Distributor'
-          ]
-        }
+          roles: ['Distributor'],
+        },
       },
       {
         path: 'distributor-outstandings',
@@ -1715,14 +1426,11 @@ const routes: Routes = [
         canActivate: [AuthGuard],
 
         data: {
-          roles: [
-            'Distributor'
-          ]
-        }
+          roles: ['Distributor'],
+        },
       },
-    ]
+    ],
   },
-
 
   // =========================================================
   // UNAUTHORIZED
@@ -1730,9 +1438,8 @@ const routes: Routes = [
 
   {
     path: 'unauthorized',
-    component: HomeComponent
+    component: HomeComponent,
   },
-
 
   // =========================================================
   // FALLBACK
@@ -1740,13 +1447,12 @@ const routes: Routes = [
 
   {
     path: '**',
-    redirectTo: ''
-  }
-
+    redirectTo: '',
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

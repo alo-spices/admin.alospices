@@ -1,0 +1,335 @@
+<div class="container-fluid py-3">
+
+    <div class="card shadow-sm">
+
+        <!-- HEADER -->
+
+        <div class="card-header d-flex justify-content-between align-items-center">
+
+            <h4 class="mb-0">Update Stock Receive</h4>
+
+            <button type="button"
+                    class="btn btn-outline-secondary"
+                    (click)="cancel()">
+
+                Back
+
+            </button>
+
+        </div>
+
+        <!-- BODY -->
+
+        <div class="card-body">
+
+            <div *ngIf="isLoading" class="text-center py-4">
+
+                <div class="spinner-border text-primary"></div>
+
+                <p class="mt-2">Loading Stock Receive Details...</p>
+
+            </div>
+
+            <form *ngIf="!isLoading"
+                  [formGroup]="stockReceiveForm"
+                  (ngSubmit)="updateStockReceive()">
+
+                <!-- BASIC DETAILS -->
+
+                <div class="row">
+
+                    <!-- SUPPLIER -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Supplier <span class="text-danger">*</span>
+                        </label>
+
+                        <select class="form-select"
+                                formControlName="supplier">
+
+                            <option value="">Select Supplier</option>
+
+                            <option *ngFor="let supplier of supplierList"
+                                    [value]="supplier._id">
+
+                                {{ supplier.supplierName }}
+
+                            </option>
+
+                        </select>
+
+                        <small class="text-danger"
+                               *ngIf="stockReceiveForm.get('supplier')?.touched &&
+                                      stockReceiveForm.get('supplier')?.invalid">
+
+                            Supplier is required.
+
+                        </small>
+
+                    </div>
+
+                    <!-- WAREHOUSE -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Warehouse <span class="text-danger">*</span>
+                        </label>
+
+                        <select class="form-select"
+                                formControlName="warehouse">
+
+                            <option value="">Select Warehouse</option>
+
+                            <option *ngFor="let warehouse of warehouseList"
+                                    [value]="warehouse._id">
+
+                                {{ warehouse.warehouseName }}
+
+                            </option>
+
+                        </select>
+
+                        <small class="text-danger"
+                               *ngIf="stockReceiveForm.get('warehouse')?.touched &&
+                                      stockReceiveForm.get('warehouse')?.invalid">
+
+                            Warehouse is required.
+
+                        </small>
+
+                    </div>
+
+                    <!-- INVOICE NO -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Invoice No <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               formControlName="invoiceNo"
+                               placeholder="Enter Invoice Number">
+
+                        <small class="text-danger"
+                               *ngIf="stockReceiveForm.get('invoiceNo')?.touched &&
+                                      stockReceiveForm.get('invoiceNo')?.invalid">
+
+                            Invoice number is required.
+
+                        </small>
+
+                    </div>
+
+                    <!-- INVOICE DATE -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Invoice Date <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               formControlName="invoiceDate">
+
+                    </div>
+
+                    <!-- REMARKS -->
+
+                    <div class="col-md-8 mb-3">
+
+                        <label class="form-label">Remarks</label>
+
+                        <textarea class="form-control"
+                                  rows="2"
+                                  formControlName="remarks"
+                                  placeholder="Enter Remarks"></textarea>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <!-- ITEMS SECTION -->
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <h5 class="mb-0">Raw Material Items</h5>
+
+                    <button type="button"
+                            class="btn btn-primary btn-sm"
+                            (click)="addItem()">
+
+                        <i class="fa fa-plus"></i> Add Item
+
+                    </button>
+
+                </div>
+
+                <div formArrayName="items">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered align-middle">
+
+                            <thead class="table-light">
+
+                                <tr>
+
+                                    <th width="25%">Raw Material</th>
+
+                                    <th width="20%">Batch No</th>
+
+                                    <th width="15%">No Of Bags</th>
+
+                                    <th width="15%">Bag Weight (Kg)</th>
+
+                                    <th width="15%">Rate</th>
+
+                                    <th width="10%">Action</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr *ngFor="let item of items.controls; let i = index"
+                                    [formGroupName]="i">
+
+                                    <!-- RAW MATERIAL -->
+
+                                    <td>
+
+                                        <select class="form-select"
+                                                formControlName="rawMaterial">
+
+                                            <option value="">Select Raw Material</option>
+
+                                            <option *ngFor="let material of rawMaterialList"
+                                                    [value]="material._id">
+
+                                                {{ material.rawMaterialName }}
+
+                                            </option>
+
+                                        </select>
+
+                                    </td>
+
+                                    <!-- BATCH NO -->
+
+                                    <td>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               formControlName="batchNo"
+                                               placeholder="Batch No">
+
+                                    </td>
+
+                                    <!-- NO OF BAGS -->
+
+                                    <td>
+
+                                        <input type="number"
+                                               class="form-control"
+                                               formControlName="noOfBags"
+                                               min="1">
+
+                                    </td>
+
+                                    <!-- BAG WEIGHT -->
+
+                                    <td>
+
+                                        <input type="number"
+                                               class="form-control"
+                                               formControlName="bagWeightKg"
+                                               min="0">
+
+                                    </td>
+
+                                    <!-- RATE -->
+
+                                    <td>
+
+                                        <input type="number"
+                                               class="form-control"
+                                               formControlName="rate"
+                                               min="0">
+
+                                    </td>
+
+                                    <!-- ACTION -->
+
+                                    <td class="text-center">
+
+                                        <button type="button"
+                                                class="btn btn-danger btn-sm"
+                                                (click)="removeItem(i)"
+                                                [disabled]="items.length === 1">
+
+                                            <i class="fa fa-trash"></i>
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- FOOTER BUTTONS -->
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            (click)="cancel()">
+
+                        Cancel
+
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-success"
+                            [disabled]="isSubmitting">
+
+                        <span *ngIf="!isSubmitting">
+
+                            <i class="fa fa-save"></i> Update Stock Receive
+
+                        </span>
+
+                        <span *ngIf="isSubmitting">
+
+                            <span class="spinner-border spinner-border-sm"></span>
+
+                            Updating...
+
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

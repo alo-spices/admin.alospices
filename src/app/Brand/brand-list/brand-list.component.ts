@@ -27,17 +27,13 @@ export interface Brand {
 @Component({
   selector: 'app-brand-list',
   templateUrl: './brand-list.component.html',
-  styleUrls: ['./brand-list.component.css']
+  styleUrls: ['./brand-list.component.css'],
 })
 export class BrandListComponent implements OnInit, AfterViewInit {
-
-  displayedColumns: string[] = [
-    'sno',
-    'name',
-    'logo',
-    'isActive',
-    'actions'
-  ];
+  isLightboxOpen = false;
+  lightboxImage = '';
+  lightboxTitle = '';
+  displayedColumns: string[] = ['sno', 'name', 'logo', 'isActive', 'actions'];
 
   dataSource = new MatTableDataSource<Brand>();
 
@@ -53,17 +49,14 @@ export class BrandListComponent implements OnInit, AfterViewInit {
     private brandService: BrandService,
     private router: Router,
     private dialog: MatDialog,
-    private alertService: CommomPopupService
-  ) { }
+    private alertService: CommomPopupService,
+  ) {}
 
   ngOnInit(): void {
     this.getAllBrands();
 
     // Filter predicate for search (brandName, brandCode, status)
-    this.dataSource.filterPredicate = (
-      data: any,
-      filter: string
-    ) => {
+    this.dataSource.filterPredicate = (data: any, filter: string) => {
       const search = (
         (data.brandName || '') +
         ' ' +
@@ -84,19 +77,17 @@ export class BrandListComponent implements OnInit, AfterViewInit {
   // Get All Brands
   // ==================================
   getAllBrands(): void {
-    this.brandService
-      .getAllBrands()
-      .subscribe({
-        next: (res: any) => {
-          console.log(res);
-          // Adjust based on your actual response structure
-          this.brands = res.data || res.brands || [];
-          this.dataSource.data = this.brands;
-        },
-        error: (err: any) => {
-          console.log(err);
-        }
-      });
+    this.brandService.getAllBrands().subscribe({
+      next: (res: any) => {
+        console.log(res);
+        // Adjust based on your actual response structure
+        this.brands = res.data || res.brands || [];
+        this.dataSource.data = this.brands;
+      },
+      error: (err: any) => {
+        console.log(err);
+      },
+    });
   }
 
   // ==================================
@@ -133,7 +124,6 @@ export class BrandListComponent implements OnInit, AfterViewInit {
     this.router.navigate(['/admin/update-brand', brand._id]);
   }
 
-
   // ==================================
   // View
   // ==================================
@@ -141,21 +131,19 @@ export class BrandListComponent implements OnInit, AfterViewInit {
     console.log(brand);
     this.dialog.open(ViewBrandComponent, {
       width: '600px',
-      data: brand
+      data: brand,
     });
   }
-
-
 
   // ==================================
   // Delete (Soft Delete)
   // ==================================
   deleteBrand(brand: Brand): void {
     const dialogRef = this.dialog.open(DeleteConfirmationComponent, {
-      width: '400px'
+      width: '400px',
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (!result) return;
 
       if (!brand._id) {
@@ -163,19 +151,32 @@ export class BrandListComponent implements OnInit, AfterViewInit {
         return;
       }
 
-      this.brandService
-        .deleteBrand(brand._id)
-        .subscribe({
-          next: (res: any) => {
-            alert(res.message || 'Brand deleted successfully');
-            this.getAllBrands();
-          },
-          error: (err: any) => {
-            console.log(err);
-            alert(err.error?.message || 'Something went wrong');
-          }
-        });
+      this.brandService.deleteBrand(brand._id).subscribe({
+        next: (res: any) => {
+          alert(res.message || 'Brand deleted successfully');
+          this.getAllBrands();
+        },
+        error: (err: any) => {
+          console.log(err);
+          alert(err.error?.message || 'Something went wrong');
+        },
+      });
     });
   }
 
+  openImageLightbox(image: string, title: string = 'Image'): void {
+    console.log('Image clicked:', image);
+
+    if (!image) return;
+
+    this.lightboxImage = image;
+    this.lightboxTitle = title;
+    this.isLightboxOpen = true;
+
+    console.log('Lightbox opened:', this.isLightboxOpen);
+  }
+
+  closeImageLightbox(): void {
+    this.isLightboxOpen = false;
+  }
 }

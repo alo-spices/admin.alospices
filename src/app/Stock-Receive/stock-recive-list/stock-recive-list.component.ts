@@ -11,12 +11,10 @@ import { StockReceiveViewDialogComponent } from 'src/app/view-pages/stock-receiv
 @Component({
   selector: 'app-stock-recive-list',
   templateUrl: './stock-recive-list.component.html',
-  styleUrls: ['./stock-recive-list.component.css']
+  styleUrls: ['./stock-recive-list.component.css'],
 })
 export class StockReciveListComponent implements OnInit {
-
   displayedColumns: string[] = [
-
     'sno',
 
     // 'receiveNo',
@@ -33,8 +31,7 @@ export class StockReciveListComponent implements OnInit {
 
     'receivedDate',
 
-    'actions'
-
+    'actions',
   ];
 
   dataSource = new MatTableDataSource<any>();
@@ -42,255 +39,177 @@ export class StockReciveListComponent implements OnInit {
   loading = false;
 
   @ViewChild(MatPaginator)
-
   paginator!: MatPaginator;
 
   @ViewChild(MatSort)
-
   sort!: MatSort;
   constructor(
+    private stockReceiveService: StockReceiveService,
 
-  private stockReceiveService: StockReceiveService,
+    private popup: CommomPopupService,
 
-  private popup: CommomPopupService,
+    private router: Router,
+    private dialog: MatDialog,
+  ) {}
+  // ngOnInit(): void {
 
-  private router: Router,
-      private dialog: MatDialog
+  //   this.getAllStockReceives();
 
+  // }
+  // ==========================================
+  // GET ALL STOCK RECEIVES
+  // ==========================================
 
-) { }
-// ngOnInit(): void {
+  getAllStockReceives() {
+    this.loading = true;
 
-//   this.getAllStockReceives();
+    this.stockReceiveService
 
-// }
-// ==========================================
-// GET ALL STOCK RECEIVES
-// ==========================================
+      .getAllStockReceives()
 
-getAllStockReceives() {
+      .subscribe({
+        next: (res: any) => {
+          this.loading = false;
 
-  this.loading = true;
+          if (res.success) {
+            this.dataSource.data = res.data;
 
-  this.stockReceiveService
+            this.dataSource.paginator = this.paginator;
 
-    .getAllStockReceives()
+            this.dataSource.sort = this.sort;
+          }
+        },
 
-    .subscribe({
+        error: (err: any) => {
+          this.loading = false;
 
-      next: (res: any) => {
+          console.log(err);
 
-        this.loading = false;
+          this.popup.error(
+            err.error?.message || 'Failed to load Stock Receives.',
+          );
+        },
+      });
+  }
+  // ==========================================
+  // SEARCH FILTER
+  // ==========================================
 
-        if (res.success) {
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
 
-          this.dataSource.data = res.data;
+    this.dataSource.filter = filterValue
 
-          this.dataSource.paginator = this.paginator;
+      .trim()
 
-          this.dataSource.sort = this.sort;
+      .toLowerCase();
+  }
+  // ==========================================
+  // TOTAL WEIGHT
+  // ==========================================
 
-        }
+  getTotalWeight(element: any): number {
+    if (!element.items) {
+      return 0;
+    }
 
-      },
+    return element.items.reduce(
+      (total: number, item: any) => total + Number(item.totalWeightKg || 0),
 
-      error: (err: any) => {
+      0,
+    );
+  }
+  // ==========================================
+  // VIEW STOCK RECEIVE
+  // ==========================================
 
-        this.loading = false;
+  viewStockReceive(stock: any) {
+    this.dialog.open(StockReceiveViewDialogComponent, {
+      width: '1100px',
 
-        console.log(err);
+      disableClose: true,
 
-        this.popup.error(
-
-          err.error?.message ||
-
-          'Failed to load Stock Receives.'
-
-        );
-
-      }
-
+      data: stock,
     });
-
-}
-// ==========================================
-// SEARCH FILTER
-// ==========================================
-
-applyFilter(event: Event) {
-
-  const filterValue = (event.target as HTMLInputElement)
-
-    .value;
-
-  this.dataSource.filter = filterValue
-
-    .trim()
-
-    .toLowerCase();
-
-}
-// ==========================================
-// TOTAL WEIGHT
-// ==========================================
-
-getTotalWeight(element: any): number {
-
-  if (!element.items) {
-
-    return 0;
-
   }
 
-  return element.items.reduce(
+  // ==========================================
+  // EDIT STOCK RECEIVE
+  // ==========================================
 
-    (total: number, item: any) =>
+  editStockReceive(element: any): void {
+    console.log('Selected Stock Receive:', element);
 
-      total + Number(item.totalWeightKg || 0),
+    console.log('ID:', element._id);
 
-    0
+    this.router.navigate(['/admin/update-stock-receive', element._id]);
+  }
+  // ==========================================
+  // DELETE STOCK RECEIVE
+  // ==========================================
 
-  );
+  // ==========================================
+  // DELETE STOCK RECEIVE
+  // ==========================================
 
-}
-// ==========================================
-// VIEW STOCK RECEIVE
-// ==========================================
+  deleteStockReceive(element: any): void {
+    this.popup
+      .confirmDelete()
+      .then((result: any) => {
+        const isConfirmed = result === true || result?.isConfirmed === true;
 
-viewStockReceive(stock: any) {
+        if (!isConfirmed) {
+          return;
+        }
 
-  this.dialog.open(StockReceiveViewDialogComponent, {
-
-    width: '1100px',
-
-    disableClose: true,
-
-    data: stock
-
-  });
-
-}
-
-// ==========================================
-// EDIT STOCK RECEIVE
-// ==========================================
-
-editStockReceive(element: any) {
-
-  this.router.navigate(
-
-    ['/update-stock-receive', element._id]
-
-  );
-
-}
-// ==========================================
-// DELETE STOCK RECEIVE
-// ==========================================
-
-
- // ==========================================
- // DELETE STOCK RECEIVE
- // ==========================================
-
-deleteStockReceive(element: any): void {
-
-  this.popup
-    .confirmDelete()
-    .then((result: any) => {
-
-      const isConfirmed =
-        result === true || result?.isConfirmed === true;
-
-      if (!isConfirmed) {
-        return;
-      }
-
-      this.stockReceiveService
-        .deleteStockReceive(element._id)
-        .subscribe({
-
+        this.stockReceiveService.deleteStockReceive(element._id).subscribe({
           next: (res: any) => {
-
             if (res.success) {
-
-              this.popup.success(
-                res.message
-              ).then(() => {
-
+              this.popup.success(res.message).then(() => {
                 this.getAllStockReceives();
-
               });
-
             } else {
-
               this.popup.error(
-                res.message || 'Failed to delete Stock Receive.'
+                res.message || 'Failed to delete Stock Receive.',
               );
-
             }
-
           },
 
           error: (err: any) => {
-
             console.log(err);
 
             this.popup.error(
-              err.error?.message ||
-              'Failed to delete Stock Receive.'
+              err.error?.message || 'Failed to delete Stock Receive.',
             );
-
-          }
-
+          },
         });
+      })
+      .catch((err: any) => {
+        console.log('Delete confirmation error:', err);
+      });
+  }
 
-    })
-    .catch((err: any) => {
+  ngOnInit(): void {
+    this.dataSource.filterPredicate = (
+      data: any,
 
-      console.log('Delete confirmation error:', err);
+      filter: string,
+    ) => {
+      const search = (
+        data.receiveNo +
+        ' ' +
+        data.invoiceNo +
+        ' ' +
+        (data.supplier?.supplierName || '') +
+        ' ' +
+        (data.warehouse?.warehouseName || '') +
+        ' ' +
+        data.status
+      ).toLowerCase();
 
-    });
+      return search.includes(filter);
+    };
 
-}
-
-ngOnInit(): void {
-
-  this.dataSource.filterPredicate = (
-
-    data: any,
-
-    filter: string
-
-  ) => {
-
-    const search = (
-
-      data.receiveNo +
-
-      ' ' +
-
-      data.invoiceNo +
-
-      ' ' +
-
-      (data.supplier?.supplierName || '') +
-
-      ' ' +
-
-      (data.warehouse?.warehouseName || '') +
-
-      ' ' +
-
-      data.status
-
-    ).toLowerCase();
-
-    return search.includes(filter);
-
-  };
-
-  this.getAllStockReceives();
-
-}
+    this.getAllStockReceives();
+  }
 }

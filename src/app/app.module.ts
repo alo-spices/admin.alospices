@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
@@ -19,7 +18,6 @@ import { MatSortModule } from '@angular/material/sort';
 import { MatIconModule } from '@angular/material/icon';
 import { CreateCategoryComponent } from './CategoryConteroller/create-category/create-category.component';
 import { MatDialogModule } from '@angular/material/dialog';
-
 
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -72,7 +70,8 @@ import { CreateProductionInstructionComponent } from './Production-instruction/c
 import { ProductionInstructionComponent } from './Production-instruction/production-instruction.component';
 import { UpdateProductionInstructionsComponent } from './Production-instruction/update-production-instructions/update-production-instructions.component';
 import { ProductionMonitoringListComponent } from './Production-monitoring/production-monitoring-list/production-monitoring-list.component';
-import { ProductionMonitoringViewDetailsComponent } from './Production-monitoring/production-monitoring-view-details/production-monitoring-view-details.component'; import { AssignedProductionListComponent } from './warehouse-production/assigned-production-list/assigned-production-list.component';
+import { ProductionMonitoringViewDetailsComponent } from './Production-monitoring/production-monitoring-view-details/production-monitoring-view-details.component';
+import { AssignedProductionListComponent } from './warehouse-production/assigned-production-list/assigned-production-list.component';
 import { CreateAssignedProductionComponent } from './warehouse-production/create-assigned-production/create-assigned-production.component';
 import { UpdateAssignedProductionComponent } from './warehouse-production/update-assigned-production/update-assigned-production.component';
 import { AcceptProductionInstructionPopupComponent } from './accept-production-instruction-popup/accept-production-instruction-popup.component';
@@ -165,7 +164,10 @@ import { WarehouseCompleteProductionViewDataComponent } from './warehouse-comple
 import { PendingOrdersComponent } from './pending-orders/pending-orders.component';
 import { ViewEmployeeOrderComponent } from './view-employee-order/view-employee-order.component';
 import { WarehouseAssingedDistributoresListComponent } from './warehouse-assinged-distributores-list/warehouse-assinged-distributores-list.component';
-
+import { ViewProductionInstructionComponent } from './view-production-instruction/view-production-instruction.component';
+import { StockistsListComponent } from './stockist/stockists-list/stockists-list.component';
+import { StockistAssignedEmployeesComponent } from './stockist/stockist-assigned-employees/stockist-assigned-employees.component';
+import { StockReciveUpdateComponent } from './Stock-Receive/stock-recive-update/stock-recive-update.component';
 
 @NgModule({
   declarations: [
@@ -314,6 +316,10 @@ import { WarehouseAssingedDistributoresListComponent } from './warehouse-assinge
     PendingOrdersComponent,
     ViewEmployeeOrderComponent,
     WarehouseAssingedDistributoresListComponent,
+    ViewProductionInstructionComponent,
+    StockistsListComponent,
+    StockistAssignedEmployeesComponent,
+    StockReciveUpdateComponent,
   ],
   imports: [
     BrowserModule,
@@ -327,19 +333,20 @@ import { WarehouseAssingedDistributoresListComponent } from './warehouse-assinge
     MatInputModule,
     MatPaginatorModule,
     MatIconModule,
-    MatSortModule, MatSnackBarModule,
+    MatSortModule,
+    MatSnackBarModule,
     MatDialogModule,
     MatSelectModule,
     FormsModule,
-    MatTooltipModule
-
-
+    MatTooltipModule,
   ],
-  providers: [{
-    provide: HTTP_INTERCEPTORS,
-    useClass: AuthInterceptor,
-    multi: true
-  }],
-  bootstrap: [AppComponent]
+  providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true,
+    },
+  ],
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

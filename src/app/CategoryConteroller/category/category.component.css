@@ -314,3 +314,111 @@ padding:20px;
 }
 
 }
+
+/* Clickable Category Image */
+
+.clickable-image {
+  cursor: zoom-in;
+  transition: transform 0.25s ease;
+}
+
+.clickable-image:hover {
+  transform: scale(1.08);
+}
+
+
+/* Lightbox */
+
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+
+  z-index: 99999;
+
+  background: rgba(0, 0, 0, 0.92);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+}
+
+
+/* Lightbox Content */
+
+.lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  max-width: 90%;
+  max-height: 90vh;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 80vh;
+
+  object-fit: contain;
+
+  background: #fff;
+  border-radius: 8px;
+}
+
+
+/* Close Button */
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+
+  width: 42px;
+  height: 42px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+
+  font-size: 22px;
+
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: #fff;
+  color: #222;
+}
+
+
+/* Caption */
+
+.lightbox-caption {
+  color: #fff;
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: center;
+}
+
+
+/* Responsive */
+
+@media (max-width: 576px) {
+
+  .lightbox-content {
+    max-width: 100%;
+  }
+
+  .lightbox-content img {
+    max-height: 70vh;
+  }
+
+  .lightbox-close {
+    top: 12px;
+    right: 12px;
+  }
+
+}
